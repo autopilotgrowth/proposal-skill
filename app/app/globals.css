@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark-mode proposal design tokens */
+:root {
+  color-scheme: dark;
+  --apg-ground: #06070B;
+  --apg-surface: #0A0C14;
+  --apg-surface-2: #10131E;
+  --apg-card-pdf: #0D1018;
+  --apg-hairline: rgba(255, 255, 255, 0.08);
+  --apg-ink: #F2F4F8;
+  --apg-ink-2: #B4BCCB;
+  --apg-ink-muted: #A7B0C2;
+  --apg-amber: #F5A524;
+  --apg-amber-text: #FBBF24;
+  --apg-slate: #64748B;
+  --apg-electric: #22D3EE;
+  --apg-signal: #34D399;
+  --apg-alert: #FB7185;
+  --apg-machine: #A78BFA;
+
+  --apg-text-micro: 10.5px;
+  --apg-text-label: 11px;
+  --apg-text-body-sm: 13.5px;
+  --apg-text-body: 15.5px;
+  --apg-text-lede: 17.5px;
+  --apg-text-h3: 20px;
+  --apg-text-h2: 40px;
+  --apg-text-h1: 64px;
+  --apg-text-kpi: 42px;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--apg-ground);
+  color: var(--apg-ink);
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(245,165,36,0.28); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--apg-ground); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(245,165,36,0.45); }
+
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.text-glow-amber { text-shadow: 0 0 44px rgba(245,165,36,0.42); }
+.text-glow-cyan  { text-shadow: 0 0 44px rgba(34,211,238,0.38); }
+
+.hairline { border-color: rgba(255,255,255,0.08); }
+
+/* Top bar addressee ("For Name, Company"): one fixed size on screen and in the PDF. */
+.proposal header .proposal-for { font-size: 14px; }
+
+input[type="range"].proposal-slider,
+input[type="range"].il-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.10);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].proposal-slider::-webkit-slider-thumb,
+input[type="range"].il-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--apg-amber-text);
+  border: 2px solid var(--apg-ground);
+  box-shadow: 0 0 12px rgba(245,165,36,0.6);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* v2 Airy Dark-Mode Letter Portrait PDF layout (?pdf=1 & @media print, scale=1.0).
+   Synced with scripts/design/tokens.json & pdf-print.css: 30px H2, 15.5px lede, 13px body. */
+html.pdf-mode {
+  --apg-text-micro: 10px;
+  --apg-text-label: 10.5px;
+  --apg-text-body-sm: 12.5px;
+  --apg-text-body: 13px;
+  --apg-text-lede: 15.5px;
+  --apg-text-h3: 17px;
+  --apg-text-h2: 30px;
+  --apg-text-h1: 40px;
+  --apg-text-kpi: 32px;
+}
+
+@page {
+  size: letter portrait;
+  margin: 9mm 8mm;
+  background: #06070B;
+}
+
+html.pdf-mode,
+html.pdf-mode body {
+  background: #06070B !important;
+  color: #F2F4F8 !important;
+  font-size: 13px !important;
+  line-height: 1.52 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  overflow-x: visible !important;
+}
+
+html.pdf-mode .no-print,
+html.pdf-mode .pdf-hide,
+html.pdf-mode nav[aria-label='Sections'],
+html.pdf-mode .grid-lines,
+html.pdf-mode [class*='animate-drift'],
+html.pdf-mode [class*='blur-['] {
+  display: none !important;
+}
+
+html.pdf-mode header {
+  position: static !important;
+  background: #06070B !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+html.pdf-mode header > div {
+  height: 40px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+html.pdf-mode .text-glow-amber,
+html.pdf-mode .text-glow-cyan {
+  text-shadow: none !important;
+}
+
+html.pdf-mode [style*="opacity"],
+html.pdf-mode [style*="transform"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.pdf-mode [class*='backdrop-blur'] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.pdf-mode .lg\:grid-cols-2,
+html.pdf-mode .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.pdf-mode .lg\:grid-cols-3,
+html.pdf-mode .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html.pdf-mode .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+html.pdf-mode .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+html.pdf-mode .lg\:col-span-5 { grid-column: span 5 / span 5 !important; }
+html.pdf-mode .lg\:col-span-7 { grid-column: span 7 / span 7 !important; }
+html.pdf-mode .lg\:flex-row { flex-direction: row !important; }
+
+html.pdf-mode section {
+  max-width: 100% !important;
+  padding: 36px 6px 24px !important;
+  break-inside: auto !important;
+}
+
+html.pdf-mode section:first-of-type {
+  padding-top: 28px !important;
+  padding-bottom: 24px !important;
+}
+
+html.pdf-mode [class*='rounded-2xl'] {
+  background-color: #0D1018 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+html.pdf-mode [class*='rounded-2xl']:has(table) {
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+
+html.pdf-mode .pdf-allow-break,
+html.pdf-mode table {
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+
+html.pdf-mode .pdf-page-start {
+  break-before: page !important;
+  page-break-before: always !important;
+}
+
+html.pdf-mode .pdf-hard-break {
+  break-before: page !important;
+  page-break-before: always !important;
+}
+
+html.pdf-mode h1,
+html.pdf-mode h2,
+html.pdf-mode h3 {
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+html.pdf-mode tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+html.pdf-mode [class*='text-white/2'],
+html.pdf-mode [class*='text-white/3'],
+html.pdf-mode [class*='text-white/4'],
+html.pdf-mode [class*='text-white/5'] {
+  color: #A7B0C2 !important;
+}
+html.pdf-mode [class*='text-white/6'] { color: #C4CCDC !important; }
+html.pdf-mode [class*='text-white/7'] { color: #DCE2EE !important; }
+
+@media print {
+  :root {
+    --apg-text-micro: 10px;
+    --apg-text-label: 10.5px;
+    --apg-text-body-sm: 12.5px;
+    --apg-text-body: 13px;
+    --apg-text-lede: 15.5px;
+    --apg-text-h3: 17px;
+    --apg-text-h2: 30px;
+    --apg-text-h1: 40px;
+    --apg-text-kpi: 32px;
+  }
+  html, body {
+    background: #06070B !important;
+    color: #F2F4F8 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print, .pdf-hide, nav[aria-label='Sections'], .grid-lines, [class*='animate-drift'], [class*='blur-['] {
+    display: none !important;
+  }
+}

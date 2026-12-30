@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="800" viewBox="0 0 960 800">
+  <title>Commercial charging bays at night</title>
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#ed9417" stop-opacity=".36"/><stop offset=".52" stop-color="#ce7510" stop-opacity=".15"/><stop offset="1" stop-color="#ad6525" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ground"><stop stop-color="#262433"/><stop offset=".58" stop-color="#121721"/><stop offset="1" stop-color="#06070b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x2=".8" y2=".72"><stop stop-color="#ffe8a5"/><stop offset=".42" stop-color="#ffbb23"/><stop offset=".81" stop-color="#e48104"/><stop offset="1" stop-color="#8f4504"/></linearGradient>
+    <linearGradient id="gold" x1=".2" y1="0" x2=".82" y2="1"><stop stop-color="#fff3c5"/><stop offset=".16" stop-color="#ffcf50"/><stop offset=".48" stop-color="#ffae0e"/><stop offset=".78" stop-color="#d27304"/><stop offset="1" stop-color="#874211"/></linearGradient>
+    <linearGradient id="steel"><stop stop-color="#161621"/><stop offset=".23" stop-color="#3a3942"/><stop offset=".34" stop-color="#171925"/><stop offset=".9" stop-color="#101320"/><stop offset="1" stop-color="#594022"/></linearGradient>
+    <linearGradient id="body" x1=".24" x2=".7" y2="1"><stop stop-color="#3d4149"/><stop offset=".32" stop-color="#262b38"/><stop offset=".62" stop-color="#151924"/><stop offset="1" stop-color="#090b13"/></linearGradient>
+    <linearGradient id="glass" x1=".16" x2=".83" y2="1"><stop stop-color="#414553"/><stop offset=".49" stop-color="#141824"/><stop offset=".5" stop-color="#0c101b"/><stop offset="1" stop-color="#1a1e27"/></linearGradient>
+    <linearGradient id="paint"><stop stop-color="#f39b22" stop-opacity="0"/><stop offset=".31" stop-color="#ffc23e"/><stop offset=".7" stop-color="#ffe197"/><stop offset="1" stop-color="#f39b22" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" stroke="#7788a2" stroke-width=".7" stroke-opacity=".32" fill="none"/></pattern>
+    <pattern id="vent" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="#070a10" stroke-width="3"/><path d="M0 2.7H4" stroke="#494b50" stroke-width=".7"/></pattern>
+    <filter id="halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <radialGradient id="veil"><stop offset=".56" stop-color="white"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="soft"><ellipse cx="520" cy="495" rx="458" ry="290" fill="url(#veil)"/></mask>
+    <path id="wire" d="M13 87C-42 70-41 151-42 202C-42 311-72 322-85 269C-92 238-88 183-65 139"/>
+    <g id="charger" stroke-linejoin="round">
+      <ellipse cx="6" cy="348" rx="126" ry="42" fill="url(#sky)"/>
+      <g stroke="#6f6e75" stroke-width="1.3">
+        <path d="m-83 318 65-31 111 38v20l-67 34-109-41Z" fill="#0d1017"/>
+        <path d="m-83 318 65-31 111 38-67 34Z" fill="#383939"/>
+        <path d="m-83 318 109 41v20l-109-41Z" fill="url(#steel)"/>
+      </g>
+      <path d="m-83 333 109 40 67-33" stroke="#ffad12" stroke-width="3.5" fill="none" filter="url(#halo)"/>
+      <path d="m-83 333 109 40 67-33" stroke="#ffd66d" stroke-width="1.8" fill="none"/>
+      <path d="m-69 309 53-25 95 31v14l-54 27-94-34Z" fill="#080b11"/>
+      <path d="M-63 308V9q0-14 13-18l42-14q5-2 12 0l64 17q12 3 12 18v301l-53 26Z" fill="url(#gold)" stroke="#f0a932" stroke-width="1.6"/>
+      <path d="M27 339V27Q27 8 12 5L-49-10Q-63-12-63 9v299Z" fill="url(#body)" stroke="#ffc353" stroke-width="1.5"/>
+      <path d="m27 23 53-17v307l-53 26Z" fill="url(#steel)" opacity=".76"/>
+      <path d="M-57 307V10Q-57-2-49 0l60 15q8 2 8 13v307" fill="none" stroke="#ffb01b" stroke-width="9" filter="url(#halo)" opacity=".65"/>
+      <path d="M-58 308V10Q-58-3-48 0l58 14q10 3 10 15v306" fill="none" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M-61 281V10Q-61-5-48-3L11 12q11 3 11 17v236M25 14 76-2" fill="none" stroke="#fff1bd" stroke-width="1.2"/>
+      <path d="M-36-14 24 1M-23-18 39-3M-11-21 53-7" stroke="#985406" opacity=".62" stroke-width="1.5"/>
+      <path d="m34 30 40-14v20L34 51Z" fill="#191a21"/>
+      <path d="m39 35 29-10" stroke="#ffd471" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(-47 30) skewY(15)">
+        <rect width="57" height="110" rx="7" fill="#07090f" stroke="#62646a" stroke-width="1.4"/>
+        <rect x="4" y="4" width="49" height="81" rx="5" fill="url(#glass)"/>
+        <path d="m32 19-18 31 12-2-4 24 20-34-13 3Z" fill="#ffb820" stroke="#fdad15" stroke-width="4" filter="url(#halo)"/>
+        <path d="m32 19-18 31 12-2-4 24 20-34-13 3Z" fill="#ffda68" stroke="#fff1c8" stroke-width=".8"/>
+        <path d="M10 95h15m-15 5h8" stroke="#a8acb7" stroke-width="1.6"/>
+        <circle cx="44" cy="97" r="4" fill="#ffbf32"/>
+        <rect y="135" width="57" height="84" rx="6" fill="url(#vent)" stroke="#101218"/>
+        <path d="M0 237H57" stroke="#161924" stroke-width="3"/>
+        <circle cy="255" cx="4" r="2" fill="#77757b"/><circle cy="255" cx="54" r="2" fill="#77757b"/>
+      </g>
+      <g transform="translate(39 69) skewY(-21)">
+        <rect width="30" height="176" rx="6" fill="url(#vent)" stroke="#4e402b" stroke-width="1.6"/>
+        <rect x="3" y="189" width="24" height="43" rx="5" fill="#11131a" stroke="#625238"/>
+      </g>
+      <g transform="translate(89 19) scale(-.79 .95)" fill="none" stroke-linecap="round">
+        <use xlink:href="#wire" stroke="#06070a" stroke-width="16"/>
+        <use xlink:href="#wire" stroke="#4b4850" stroke-width="11"/>
+        <use xlink:href="#wire" stroke="#12131c" stroke-width="9"/>
+        <use xlink:href="#wire" transform="translate(4 -3)" stroke="#fbb548" stroke-width="1.6"/>
+      </g>
+      <path d="m110 151-24-20-12 11 25 22Z" fill="#131823" stroke="#b97c28" stroke-width="2"/>
+      <path d="m130 157 4-18-21-23-19 12 15 14 5 14Z" fill="url(#rim)" stroke="#ffe29d" stroke-width="1.4"/>
+      <path d="m130 153 12 6-8 18-12-4Z" fill="#16151c" stroke="#6f6356"/>
+      <path d="m77 81-17-7-9 20 27 15 10-4-1-19Z" fill="url(#steel)" stroke="#bc8844" stroke-width="1.5"/>
+    </g>
+    <g id="pin"><circle r="15" fill="#ffb62a" filter="url(#halo)" opacity=".56"/><circle r="8" stroke="#ffc545" fill="#261d11"/><circle r="3.5" fill="#fff2c5"/></g>
+  </defs>
+  <ellipse cx="548" cy="358" rx="424" ry="325" fill="url(#sky)"/>
+  <ellipse cx="539" cy="514" rx="485" ry="289" fill="url(#ground)"/>
+  <g mask="url(#soft)">
+    <path d="M0 393 517 212 970 360 970 800H0Z" fill="url(#grid)"/>
+    <g fill="none" stroke="#e9a82a" stroke-width="1.1" opacity=".52">
+      <path d="m56 442 320-160 567 244M95 587l361-173 393 183M184 663l312-158 275 132 231-122"/>
+      <path d="m12 511 383-191 541 231M120 550l314-154 441 196" stroke-dasharray="4 6"/>
+    </g>
+    <path d="m86 519 266-134 503 217-296 169Z" fill="#0c101a" stroke="#b38332" stroke-width="2"/>
+    <path d="m86 519 266-134 503 217-296 169Z" fill="url(#grid)" opacity=".52"/>
+    <g fill="none" stroke-linejoin="round" stroke-width="3">
+      <path d="m116 520 208-105 127 55-205 108m33 16 202-109 149 62-203 117m32 14 200-116 155 68-209 120" stroke="url(#paint)"/>
+      <path d="m116 520 208-105 127 55-205 108m33 16 202-109 149 62-203 117m32 14 200-116 155 68-209 120" stroke="url(#paint)" filter="url(#halo)"/>
+    </g>
+    <path d="m409 549-78 26 43 8-69 32 123-34-42-8 58-20Zm177 75-80 30 43 8-72 36 127-38-42-8 58-22Z" fill="#ffbd38" opacity=".77"/>
+  </g>
+  <g fill="none" stroke="url(#paint)">
+    <path d="M80 377Q454-47 849 252M65 221Q502 515 968 189" stroke-opacity=".48" stroke-width="1.15"/>
+    <path d="M120 365Q458-1 853 277M120 302Q560-37 899 393" stroke-dasharray="2 7" stroke-opacity=".54"/>
+  </g>
+  <use xlink:href="#pin" x="263" y="217"/><use xlink:href="#pin" x="538" y="109"/>
+  <use xlink:href="#pin" x="829" y="238"/><use xlink:href="#pin" x="324" y="324"/>
+  <use xlink:href="#charger" transform="translate(338 207) scale(.66)"/>
+  <use xlink:href="#charger" transform="translate(486 166) scale(.945)"/>
+  <use xlink:href="#charger" transform="translate(685 110) scale(1.30)"/>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 640" preserveAspectRatio="none">
+  <title>Roof records, contact verification, outreach and booking</title>
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#ffdf82"/><stop offset="1" stop-color="#f5a524"/>
+    </linearGradient>
+    <linearGradient id="panel" x2=".8" y2=".8">
+      <stop stop-color="#292833"/><stop offset="1" stop-color="#10131E"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#444250"/><stop offset="1" stop-color="#141722"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#ffca58"/><stop offset="1" stop-color="#b76315"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#d1852d" stop-opacity=".24"/><stop offset="1" stop-color="#d1852d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="grid" fill="none" stroke="#9da5ba" stroke-width=".75" stroke-dasharray="2 4" opacity=".38">
+      <path d="M0 98l111 53M4 76l159 76M36 69l176 83M0 149l164-78M33 156l164-78M71 156l155-73"/>
+    </g>
+    <g id="modules" fill="#513719" stroke="#ffbd4c" stroke-width=".9">
+      <path d="M0 0l74 33 17-16L17-16Z"/>
+      <path d="M4-4l74 33M8-8l74 33M12-12l74 33M12 5l17-16M24 11l17-16M36 16l17-16M49 22L66 6M61 27L78 11" fill="none"/>
+    </g>
+    <g id="card">
+      <rect width="123" height="77" rx="6" fill="url(#panel)" stroke="#9496a6"/>
+      <rect width="123" height="16" rx="5" fill="#47424a"/>
+      <path d="M0 15H123" stroke="#8e91a5"/>
+      <circle cx="10" cy="8" r="2" fill="#f5a524"/><circle cx="17" cy="8" r="2" fill="#aaaab6"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <use href="#grid"/>
+      <ellipse cx="100" cy="74" rx="109" ry="78" fill="url(#light)"/>
+      <path d="M25 90l95 44 66-32-94-42z" fill="#13151c" stroke="#777889"/>
+      <path d="M25 90v7l95 44v-7zm95 44 66-32v7l-66 32z" fill="url(#panel)" stroke="#636373"/>
+      <path d="M32 54v37l85 39V93z" fill="url(#paper)" stroke="#a5a4b1"/>
+      <path d="M117 93l63-30v37l-63 30Z" fill="url(#panel)" stroke="#a5a4b1"/>
+      <path d="M32 54l63-30 85 39-63 30z" fill="#26222a" stroke="#d4cbb9"/>
+      <path d="M39 54l56-26 77 35-55 26z" stroke="#777583" fill="none"/>
+      <use href="#modules" transform="translate(50 53) scale(.9)"/>
+      <use href="#modules" transform="translate(72 43) scale(.9)"/>
+      <path d="M34 62l82 38m5 0 57-28M34 85l82 38m5 0 57-28m-55 16 52-26" stroke="#a1a0ad" stroke-width=".7" fill="none"/>
+      <path d="M41 73l36 17m-36-9 36 17m48 15 48-22" stroke="#ffc85f" stroke-width="4" stroke-dasharray="6 4"/>
+      <path d="M87 116V92l22 10v24Z" fill="#131620" stroke="#8c8b92"/>
+      <path d="M98 98v22m-10-20 20 9M88 107l20 9" fill="none" stroke="#757585" stroke-width=".8"/>
+      <path d="M154 19v25m-12-12h24" stroke="#fbbf24" stroke-width="1.4"/>
+    </g>
+    <g transform="translate(0 160)">
+      <use href="#grid"/>
+      <ellipse cx="117" cy="86" rx="112" ry="74" fill="url(#light)"/>
+      <g transform="translate(25 52) skewY(-14)">
+        <use href="#card" opacity=".48"/><use href="#card" x="10" y="9" opacity=".76"/><use href="#card" x="20" y="18"/>
+        <circle cx="49" cy="52" r="10" fill="url(#amber)"/>
+        <path d="M31 77c1-19 36-19 36 0z" fill="url(#gold)" stroke="#ffc85f"/>
+        <path d="M79 48h49m-49 10h37m-37 10h43" stroke="#999daa" stroke-width="2.5"/>
+        <path d="M80 78h18" stroke="#f5a524" stroke-width="2.5"/>
+      </g>
+      <circle cx="154" cy="98" r="22" fill="#211c1c" stroke="#cb822b" stroke-width="1.4"/>
+      <circle cx="158" cy="96" r="22" fill="url(#amber)" stroke="#ffde8f" stroke-width="1.4"/>
+      <path d="M148 96l7 7 13-15" fill="none" stroke-width="4" stroke="#25202a"/>
+    </g>
+    <g transform="translate(0 320)">
+      <use href="#grid"/>
+      <ellipse cx="104" cy="73" rx="100" ry="74" fill="url(#light)"/>
+      <g transform="translate(43 63) skewY(-13)" stroke="#a2a5b5" stroke-width="1.25">
+        <path d="M0 0l53-32 53 32v69H0z" fill="#2f2c31"/>
+        <path d="M11 37v-49h85v47L53 54z" fill="url(#gold)" stroke="#ffe195"/>
+        <path d="M25 1h54M25 10h48M25 19h33" stroke="#7b4114" stroke-width="2"/>
+        <path d="M0 0l53 40 53-40v69H0z" fill="url(#paper)"/>
+        <path d="M0 69l46-36q7-6 14 0l46 36z" fill="url(#panel)"/>
+      </g>
+      <path d="M104 19Q160-3 185 28" stroke="#f5a524" fill="none" stroke-dasharray="2 5" stroke-width="1.5"/>
+      <path d="M154 37l49-20-14 41-15-14-11 7 3-10z" fill="url(#amber)" stroke="#ffe09c"/>
+      <path d="M163 51l3-10 37-24-29 27" fill="#a66418" stroke="#ffd067"/>
+      <path d="M32 69H14m14 10H6m29 9H19" stroke="#f5a524"/>
+    </g>
+    <g transform="translate(0 480)">
+      <use href="#grid"/>
+      <ellipse cx="102" cy="89" rx="107" ry="69" fill="url(#light)"/>
+      <path d="M132 23l32 8 20 78-42-10Z" fill="url(#panel)" stroke="#9293a1"/>
+      <g transform="translate(53 48) skewY(-14) skewX(-10)">
+        <rect width="108" height="90" x="4" y="3" rx="5" fill="#222330" stroke="#787b8c"/>
+        <rect width="108" height="90" rx="5" fill="url(#panel)" stroke="#bab9c2"/>
+        <path d="M0 5q0-5 5-5h98q5 0 5 5v19H0z" fill="url(#gold)" stroke="#ffe096"/>
+        <path d="M20-8V9M53-8V9M87-8V9" stroke="#15151d" stroke-width="6"/>
+        <path d="M20-8V8M53-8V8M87-8V8" stroke="#e2dccc" stroke-width="3"/>
+        <path d="M13 37h84M13 54h84M13 71h84" stroke="#7b7f92" stroke-dasharray="10 8" stroke-linecap="butt" stroke-width="9"/>
+        <path d="M49 54h10" stroke="#ffbe36" stroke-width="10" stroke-linecap="butt"/>
+      </g>
+      <circle cx="151" cy="100" r="24" fill="#13151c" stroke="#ffbe36" stroke-width="2"/>
+      <path d="M140 99l8 8 15-17" stroke="#ffbe36" stroke-width="3.4" fill="none"/>
+    </g>
+  </g>
+</svg>

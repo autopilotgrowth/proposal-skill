@@ -1,0 +1,3195 @@
+/* The proposal on Letter paper: 816 x 1056 CSS pixels a page, which is 96 to the inch, so 12px prints at 9pt.
+   Nothing here blurs or casts a soft shadow, because a PDF stores those as pictures and the file grows tenfold. */
+
+@page sheet {
+  size: 816px 1056px;
+  margin: 0;
+}
+
+.pv.pp {
+  --u: 1px;
+  --r: 18px;
+  --r-s: 10px;
+  --t-mega: 132px;
+  --t-h1: 66px;
+  --t-h2: 30px;
+  --t-h3: 24px;
+  --t-lg: 17px;
+  --t-md: 14.5px;
+  --t-sm: 13.5px;
+  --t-xs: 12.5px;
+  --t-2xs: 11.5px;
+  --card: #0f131e;
+  --card-2: #161b2a;
+  --pick: #b5791b;
+  --lit: linear-gradient(165deg, #ffd27a 0%, #f8ae33 46%, #e88f0c 100%);
+
+  background: #020305;
+  font-size: var(--t-md);
+  line-height: 1.48;
+  overflow: visible;
+}
+.pp-measure {
+  width: 712px;
+  margin-inline: auto;
+  visibility: hidden;
+}
+.pp-measure > .pp-block {
+  display: block;
+  margin-bottom: 40px;
+}
+/* what the summary leaves out, whatever that line's own style says */
+.pp-page [hidden] {
+  display: none !important;
+}
+
+/* ---------- pages ---------- */
+.pp-stack {
+  display: grid;
+  justify-content: center;
+  gap: 28px;
+  padding: 28px 0;
+}
+.pp-page {
+  position: relative;
+  width: 816px;
+  height: 1056px;
+  overflow: hidden;
+  background: radial-gradient(760px 420px at 92% -6%, #131a2b 0%, rgba(6, 7, 11, 0) 100%) var(--ground);
+  page: sheet;
+  break-after: page;
+}
+.pp-body {
+  position: absolute;
+  inset: 52px 52px 58px;
+}
+.pp-fit {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+.pp-block {
+  display: flex;
+  flex-direction: column;
+}
+.pp-fit[data-tight] > .pp-block {
+  flex: 1 1 auto;
+}
+.pp-ex {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: stretch;
+}
+.pp-foot {
+  position: absolute;
+  inset: auto 52px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+}
+.pp-foot > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+}
+.pp-foot .pv-mark {
+  height: 14px;
+}
+.pp-foot a {
+  color: var(--ink-3);
+}
+@media print {
+  .pv.pp {
+    background: none;
+  }
+  .pp-stack {
+    display: block;
+    padding: 0;
+  }
+  .pp-page:last-child {
+    break-after: auto;
+  }
+}
+.pp-only-summary .pp-page:not(.is-summary) {
+  display: none;
+}
+.pp-only-summary .pp-page {
+  break-after: auto;
+}
+.pp-only-summary .pp-num {
+  display: none;
+}
+/* Parts of an exhibit that print only when it has a page to itself. */
+.pp-extra {
+  display: none;
+}
+
+/* ---------- shared ---------- */
+.pp-head {
+  padding-bottom: 20px;
+}
+.pp-head h2 {
+  max-width: 620px;
+  font-size: var(--t-h2);
+  line-height: 1.1;
+}
+.pp-head.is-lines h2 {
+  max-width: none;
+}
+.pp-head .pv-tone {
+  display: inline-block;
+}
+.pp-head p {
+  max-width: 600px;
+  margin-top: 10px;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.pp-head.has-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 32px;
+}
+.pp-head.has-side p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pp-note {
+  padding-top: 14px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-note a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pp-lit {
+  background: var(--lit) var(--amber);
+  color: var(--on-amber);
+  border-radius: var(--r);
+}
+.pp h3 {
+  font-size: var(--t-lg);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+.pp dt {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp dd {
+  font-weight: 500;
+}
+.pp .pv-lights i.on {
+  box-shadow: none;
+}
+.pp .pv-face {
+  box-shadow: none;
+}
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 11px;
+  background: var(--lit) var(--amber);
+  color: var(--on-amber);
+  font-size: var(--t-md);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pp-btn.is-quiet {
+  background: #1b2130;
+  box-shadow: inset 0 0 0 1.5px #56617c;
+  color: var(--ink);
+}
+.pp-terms {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+/* ---------- cover ---------- */
+.pp-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: var(--t-xs);
+}
+.pp-us {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+.pp-us .pv-mark {
+  height: 22px;
+}
+.pp-them {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+.pp-for {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.pp-page.is-cover {
+  background: radial-gradient(620px 520px at 82% 56%, #17223c 0%, rgba(6, 7, 11, 0) 100%), radial-gradient(760px 420px at 0% 0%, #131a2b 0%, rgba(6, 7, 11, 0) 100%) var(--ground);
+}
+.pp-cover {
+  position: relative;
+  height: 946px;
+}
+.pp-cover h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin-top: 56px;
+  font-size: var(--t-h1);
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+}
+.pp-cover h1.is-long {
+  font-size: 58px;
+}
+.pp-cover h1.is-longer {
+  font-size: 50px;
+}
+.pp-cover h1 em {
+  color: var(--amber-text);
+  font-style: normal;
+}
+.pp-cover h1 em.is-own {
+  display: block;
+}
+.pp-cover-lede {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+  margin-top: 22px;
+  color: var(--ink-2);
+  font-size: var(--t-lg);
+}
+/* The system stands on the left, and everything said about it shares one edge on the right. */
+.pp-cover.is-layers {
+  display: flex;
+  flex-direction: column;
+}
+.pp-cover.is-layers h1 {
+  max-width: none;
+  margin-top: 44px;
+  font-size: 60px;
+}
+.pp-cover.is-layers h1.is-long {
+  font-size: 54px;
+}
+.pp-cover.is-layers h1.is-longer {
+  font-size: 48px;
+}
+.pp-cover .pp-found {
+  --name: var(--t-lg);
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 44px;
+  min-height: 0;
+  margin: 28px 0 164px;
+}
+.pp-cover .pp-found svg {
+  width: auto;
+  height: 100%;
+  min-height: 0;
+}
+.pp-cover .pp-found > div {
+  position: relative;
+}
+.pp-cover .pp-found .pp-cover-lede {
+  max-width: none;
+  margin: 0;
+}
+.pp-cover .pp-found li {
+  left: 0;
+  padding: 0;
+}
+.pp-cover .pp-found li::before {
+  left: -48px;
+  width: 38px;
+}
+.pp-cover .pp-found li span {
+  font-size: var(--t-2xs);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.pp-cover .pp-found .pv-found-key {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+}
+.pp-cover-board {
+  position: absolute;
+  left: 44px;
+  top: max(388px, calc(var(--words, 0px) - 24px));
+  width: 800px;
+}
+/* The last weeks sink into the page, so the three facts below them stay easy to read. */
+.pp-cover-board::after {
+  content: '';
+  position: absolute;
+  inset: 240px -80px -120px -120px;
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0, rgba(7, 8, 11, 0.96) 164px, #07080b 186px);
+}
+.pp-cover-board svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-display);
+}
+.pp-cover-art {
+  position: absolute;
+  right: -40px;
+  top: 360px;
+  width: 640px;
+}
+.pp-kpis {
+  position: absolute;
+  inset: auto 0 44px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 22px;
+}
+/* The three facts share their rows, so a name that takes two lines keeps the line under it level across the page. */
+.pp-kpis > div {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.pp-kpis dt {
+  color: var(--ink);
+  font-size: var(--t-md);
+  font-weight: 500;
+}
+.pp-kpis dd {
+  display: contents;
+}
+.pp-kpis b {
+  order: 1;
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+.pp-kpis span {
+  order: 3;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 400;
+}
+.pp-kpis dt {
+  order: 2;
+}
+.pp-kpis .is-good b {
+  color: var(--good);
+}
+.pp-cover-links {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 24px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+/* ---------- the plan on one page ---------- */
+.pp-sum {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 946px;
+}
+.pp-sum > h2 {
+  padding: 16px 0 12px;
+  font-size: 32px;
+  line-height: 1.05;
+}
+/* Page 1 cover already carries this headline; show it only on the standalone one-page summary.
+   Wait until Pages.tsx sets [data-pages] so standalone height/word budgeting still accounts for it. */
+html[data-pages]:not(.pp-only-summary) .pp-sum > h2 {
+  display: none;
+}
+html[data-pages]:not(.pp-only-summary) .pp-sum > .pp-top {
+  margin-bottom: 18px;
+}
+.pp-bento {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto;
+  gap: 9px;
+  line-height: 1.4;
+}
+.pp-bento > section {
+  padding: 14px 18px;
+  border-radius: var(--r);
+}
+.pp-bento > section:not(.pp-lit) {
+  background: var(--card);
+}
+.pp-bento h3 {
+  color: var(--ink-3);
+  font-family: var(--font-inter);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.pp-w2 {
+  grid-column: span 2;
+}
+.pp-w3 {
+  grid-column: span 3;
+}
+.pp-w4 {
+  grid-column: span 4;
+}
+.pp-w6 {
+  grid-column: span 6;
+}
+.pp-bento > .pp-lit {
+  display: grid;
+  grid-template-columns: 1fr 176px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+}
+.pp-lit-big {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.pp-lit-big b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 100px;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+/* what we build above its steps, naming the actual parts under each step */
+.pp-bento > .pp-lit:has(.pv-keyed) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.pp-lit-big:has(+ .pv-keyed) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.pp-lit-big:has(+ .pv-keyed) b {
+  margin: 0;
+  font-size: 76px;
+}
+.pp-lit .pv-stays-note {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.pp-lit .pv-keyed {
+  font-size: var(--t-sm);
+}
+.pp-lit .pv-keyed li {
+  gap: 1px;
+  padding: 4px 0;
+}
+.pp-lit .pv-keyed-parts {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.pp .pv-keys {
+  gap: 5px;
+}
+.pp .pv-keys i {
+  width: 23px;
+  height: 23px;
+}
+.pp-lit .pv-keys i {
+  --under: #1f1300;
+  background: #1f1300;
+  color: #ffc451;
+}
+.pp-lit .pv-keys .is-run {
+  --under: #f6a92a;
+  background: none;
+  box-shadow: inset 0 0 0 1.4px rgba(31, 19, 0, 0.62);
+  color: #1f1300;
+}
+/* what we build beside the steps of it */
+.pp-bento > .pp-lit:has(.pv-path) {
+  grid-template-columns: 1fr 222px;
+}
+.pp-lit .pv-path {
+  gap: 13px;
+  padding-right: 24px;
+  font-size: var(--t-sm);
+}
+.pp-lit .pv-path li:not(:last-child)::after {
+  bottom: calc(-0.65em - 8px);
+}
+.pp-fact .is-good strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.pp-lit-words {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.pp-lit .pv-lights {
+  gap: 5px;
+}
+.pp-lit .pv-lights i.on {
+  background: #1f1300;
+}
+.pp-cost {
+  display: flex;
+  flex-direction: column;
+}
+.pp-cost p {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-cost p:not(.is-pick) + p:not(.is-other) {
+  margin-top: 5px;
+}
+.pp-cost .is-pick {
+  margin: 5px 0;
+  font-size: var(--t-sm);
+}
+.pp-cost .is-pick strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pp-cost .is-pick b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 35px;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+/* With the later prices in a box of their own, this one has room for the figure. */
+.pp-cost.is-short .is-pick b:not(.is-words) {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 50px;
+}
+.pp-cost.is-short p {
+  font-size: var(--t-sm);
+}
+.pp-cost .is-pick b.is-words {
+  display: block;
+  font-size: var(--t-h3);
+  letter-spacing: -0.03em;
+}
+.pp-onward {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-onward dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+.pp-onward dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.pp-onward dd {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pp-cost .is-other {
+  margin-top: auto;
+  color: var(--ink-3);
+}
+.pp-cost .is-other::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 9px 0 8px;
+  background: var(--line);
+}
+.pp-cost .is-other + .is-other {
+  margin-top: 4px;
+}
+.pp-cost .is-other + .is-other::before {
+  display: none;
+}
+.pp-cost .is-other b {
+  color: var(--ink);
+}
+.pp-fact {
+  display: flex;
+  flex-direction: column;
+}
+.pp-fact p {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-fact b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.pp-fact .is-good b {
+  color: var(--good);
+}
+.pp-fact .is-rule {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+}
+/* what it costs beside what that many customers bring in */
+.pp-against {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  padding-top: 8px;
+}
+.pp-against li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: 3px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-fact .pp-against b {
+  margin: 0;
+  font-size: var(--t-md);
+  letter-spacing: -0.02em;
+}
+/* Thin when the page is full, thicker when the box has room. */
+.pp-against i {
+  grid-column: 1 / -1;
+  height: 100%;
+  min-height: 9px;
+  max-height: 22px;
+  border-radius: 4px;
+  background: #cfd6e4;
+}
+.pp-against li:last-child i {
+  background: linear-gradient(90deg, #e08a0c, #ffc65c);
+}
+.pp-fact .pp-done {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  margin-top: 5px;
+}
+.pp-done li + li {
+  border-top: 1px solid var(--line);
+}
+.pp-done li {
+  display: grid;
+  grid-template-columns: minmax(40px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 6px 0;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  line-height: 1.32;
+}
+.pp-fact .pp-done b {
+  margin: 0;
+}
+.pp-done small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+}
+.pp-reach,
+.pp-after,
+.pp-part {
+  display: flex;
+  flex-direction: column;
+}
+.pp-after dl {
+  display: grid;
+  flex: 1;
+  margin-top: 4px;
+}
+.pp-after dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: var(--t-sm);
+  line-height: 1.3;
+}
+.pp-after dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.pp-after dt {
+  color: var(--ink);
+}
+.pp-after small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+}
+.pp-after dd {
+  font-family: var(--font-display);
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Rows share the room that is left, but one that wraps makes only itself taller. */
+.pp-reach ul,
+.pp-part ul {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: auto;
+  margin-top: 4px;
+}
+.pp-reach li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 2px 0;
+  font-size: var(--t-sm);
+}
+.pp-reach li + li,
+.pp-part li + li {
+  border-top: 1px solid var(--line);
+}
+.pp-reach li b {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pp-reach li small {
+  display: inline-block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-part li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: var(--t-sm);
+}
+.pp-yes,
+.pp-yes-go {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pp-yes {
+  flex-wrap: wrap;
+  margin-top: 9px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--pick);
+  border-radius: var(--r);
+  background: var(--card-2);
+}
+.pp-yes p {
+  flex: 1 1 200px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+}
+.pp-yes b {
+  color: var(--ink);
+  font-size: var(--t-sm);
+}
+.pp-yes .pp-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: var(--t-sm);
+}
+
+/* the steps, four across */
+.pp-phases {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 18px;
+}
+.pp-phases li {
+  position: relative;
+  padding-top: 20px;
+}
+.pp-phases li::before {
+  content: '';
+  position: absolute;
+  inset: 4px -18px auto 0;
+  height: 2px;
+  background: rgba(245, 165, 36, 0.4);
+}
+.pp-phases li:last-child::before {
+  right: 0;
+}
+.pp-phases li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--amber);
+}
+.pp-phases li > b {
+  color: var(--amber-text);
+  font-size: var(--t-xs);
+}
+.pp .pp-phases h3 {
+  margin: 2px 0 4px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+.pp-phases p {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+/* ---------- what they asked for ---------- */
+.pp-asks {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.pp-asks li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 34px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-2);
+}
+.pp-asks q {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  quotes: '“' '”';
+}
+.pp-asks p {
+  color: var(--ink-2);
+}
+.pp-asks p b {
+  color: var(--amber-text);
+}
+[data-alone] .pp-asks li {
+  min-height: 138px;
+}
+[data-alone] .pp-asks q {
+  font-size: 23px;
+}
+[data-alone] .pp-asks p {
+  font-size: 16px;
+}
+
+/* ---------- what is included ---------- */
+.pp-inc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pp-inc.is-4,
+.pp-inc.is-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pp-inc li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 14px;
+  border-radius: var(--r);
+  background: var(--card);
+}
+.pp-inc-art {
+  --u: 0.7px;
+  --t-md: 13px;
+  --t-xs: 11.5px;
+  --t-2xs: 10.5px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 106px;
+  margin-bottom: 11px;
+  line-height: 1.3;
+}
+.pp-inc-art .pv-mini-mail {
+  box-shadow: none;
+}
+.pp-inc-art .pv-adpic {
+  height: 100%;
+  border-radius: 9px;
+}
+.pp-inc-art .pv-adpic > svg {
+  right: -30%;
+}
+.pp-inc li > p {
+  margin-top: 5px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-inc li > small {
+  padding-top: 7px;
+  color: var(--amber-text);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+/* Two or three promises with a page to themselves read better as rows than as tall, thin cards. */
+[data-alone] .pp-inc:is(.is-2, .is-3) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-alone] .pp-inc:is(.is-2, .is-3) li {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: 26px;
+  padding: 16px 24px;
+}
+[data-alone] .pp-inc:is(.is-2, .is-3) .pp-inc-art {
+  grid-row: 1 / -1;
+  margin: 0;
+}
+[data-alone] .pp-inc:is(.is-2, .is-3) li > :not(.pp-inc-art) {
+  grid-column: 2;
+}
+[data-alone] .pp-inc:is(.is-2, .is-3) h3 {
+  grid-row: 2;
+}
+[data-alone] .pp-inc:is(.is-2, .is-3) li > p {
+  grid-row: 3;
+}
+[data-alone] .pp-inc:is(.is-2, .is-3) li > small {
+  grid-row: 4;
+}
+
+/* Four to six go two abreast, with drawings big enough to read. */
+[data-alone] .pp-inc:is(.is-4, .is-5, .is-6) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+[data-alone] .pp-inc:is(.is-4, .is-5, .is-6) li {
+  padding: 16px 22px 18px;
+}
+[data-alone] .pp-inc:is(.is-4, .is-5, .is-6) .pp-inc-art {
+  --u: 0.88px;
+  --t-md: 15px;
+  --t-xs: 12.5px;
+  --t-2xs: 11.5px;
+  height: 118px;
+  margin-bottom: 13px;
+}
+[data-alone] .pp-inc .pv-mini-ad .pv-adpic.is-words b {
+  font-size: 22px;
+}
+[data-alone] .pp-inc:is(.is-4, .is-5, .is-6) .pv-adpic > svg {
+  right: -3%;
+}
+[data-alone] .pp-inc:is(.is-4, .is-5, .is-6) h3 {
+  font-size: 19px;
+}
+[data-alone] .pp-inc:is(.is-4, .is-5, .is-6) :is(li > p, li > small) {
+  font-size: var(--t-sm);
+}
+[data-alone] .pp-inc.is-5 li:last-child {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: 28px;
+}
+[data-alone] .pp-inc.is-5 li:last-child .pp-inc-art {
+  grid-row: 1 / -1;
+  margin: 0;
+}
+[data-alone] .pp-inc.is-5 li:last-child > :not(.pp-inc-art) {
+  grid-column: 2;
+}
+[data-alone] .pp-inc.is-5 li:last-child h3 {
+  grid-row: 2;
+}
+[data-alone] .pp-inc.is-5 li:last-child > p {
+  grid-row: 3;
+}
+[data-alone] .pp-inc.is-5 li:last-child > small {
+  grid-row: 4;
+}
+
+/* ---------- market ---------- */
+.pp-market {
+  grid-template-columns: minmax(0, 1fr) 292px;
+  align-items: center;
+  gap: 34px;
+}
+.pp-market.is-list {
+  grid-template-columns: 1fr;
+}
+.pp .pv-map {
+  margin: 0 0 0 -14px;
+}
+.pp .pv-map .pv-dot-glow {
+  display: none;
+}
+.pp .pv-state-name {
+  font-size: 27px;
+}
+.pp-lanes {
+  display: grid;
+}
+.pp-lanes li {
+  position: relative;
+  padding: 6px 0 9px;
+}
+.pp-lanes li::before,
+.pp-lanes li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 9px;
+  background: #1a1e29;
+}
+.pp-lanes li::after {
+  width: calc(var(--share) * 100%);
+  min-width: 5px;
+  background: linear-gradient(90deg, #e08a0c, #ffc65c);
+}
+.pp-lane-size {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.pp-lane-size small {
+  margin-left: 0.5em;
+  color: var(--ink-2);
+  font-family: var(--font-inter);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.pp-lane-name {
+  font-size: var(--t-sm);
+  font-weight: 500;
+}
+.pp-lane-name small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 400;
+}
+.is-list .pp-lanes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 34px;
+}
+/* With a page to itself the map takes its whole width, and the buyers stand under it. */
+[data-alone] .pp-market:not(.is-list) {
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+[data-alone] .pp-market:not(.is-list) .pv-map {
+  margin: 0;
+}
+[data-alone] .pp-market:not(.is-list) .pp-lane-size small {
+  display: block;
+  margin: 3px 0 0;
+}
+[data-alone] .pp-market:not(.is-list) .pv-state-name {
+  font-size: 21px;
+}
+[data-alone] .pp-market:not(.is-list) .pp-lanes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 26px;
+}
+[data-alone] .pp-market:not(.is-list) .pp-lanes li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ---------- targets ---------- */
+.pp-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(112px, 1fr) auto auto;
+  gap: 12px;
+}
+/* Name on the left, drawing on the right, and the facts under both at full width, so no label or owner has to wrap.
+   Spare height goes to the drawing. */
+.pp-targets li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-columns: minmax(0, 1fr) 158px;
+  grid-template-rows: subgrid;
+  gap: 0 10px;
+  align-items: start;
+  padding: 14px 16px 15px;
+  border-radius: var(--r);
+  background: var(--card);
+}
+.pp-targets li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.pp-targets li > :not(svg, .pp-target-name) {
+  grid-column: 1 / -1;
+}
+/* No height of its own, so the drawing fills its row and never sets it. */
+.pp-targets svg {
+  grid-area: 1 / 2;
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+}
+.pp-target-name {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  align-self: stretch;
+}
+.pp-target-name small {
+  margin-bottom: auto;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+}
+.pp-target-name h3 {
+  text-wrap: balance;
+}
+.pp-target-name p {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  line-height: 1.36;
+}
+.pp-targets dl {
+  display: grid;
+  align-content: start;
+  align-self: stretch;
+  grid-template-columns: fit-content(150px) minmax(0, 1fr);
+  gap: 3px 14px;
+  margin: 10px 0;
+  padding: 9px 0;
+  border-block: 1px solid var(--line);
+}
+.pp-targets dl > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+.pp-targets dd {
+  font-size: var(--t-xs);
+}
+.pp-targets .is-answer dd {
+  color: var(--amber-text);
+}
+.pp-why {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+/* ---------- who else is talking to these buyers ---------- */
+.pp table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+.pp .pv-one {
+  width: 28px;
+  height: 28px;
+}
+.pp-bench,
+.pp-bench-rest {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.pp-bench-rest {
+  margin-top: 6px;
+}
+.pp-bench li,
+.pp-bench-rest li {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--card);
+  padding: 11px 10px;
+}
+.pp-bench-rest li {
+  place-items: center;
+  border-radius: 9px;
+  padding: 8px 0;
+}
+.pp-bench-rest .pv-one {
+  width: 62%;
+  max-width: 26px;
+  height: auto;
+}
+.pp-bench-say {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-bench li > span {
+  min-width: 0;
+}
+.pp-bench b,
+.pp-bench small {
+  display: block;
+  font-size: var(--t-2xs);
+  line-height: 1.35;
+}
+.pp-bench b {
+  font-weight: 500;
+}
+.pp-bench small {
+  color: var(--ink-2);
+}
+.pp-bench .is-maybe .pv-one,
+.pp-bench-rest .is-maybe .pv-one {
+  background: #3a2c12;
+  fill: #e6b45c;
+}
+.pp-bench-sum {
+  display: flex;
+  gap: 26px;
+  margin-top: 24px;
+}
+.pp-bench-sum > div {
+  flex: 1 1 0;
+}
+/* A figure on the last line is taller than its line, which reads as running off the page. */
+.pp-bench-sum.is-one {
+  padding-bottom: 6px;
+}
+.pp-bench-sum.is-one > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.pp-bench-sum.is-one dt {
+  flex: none;
+}
+.pp .pp-bench-sum.is-one dd {
+  margin-top: 0;
+}
+.pp-bench-sum dt {
+  color: var(--ink);
+  font: 600 38px / 1 var(--font-display), sans-serif;
+  letter-spacing: -0.05em;
+}
+.pp-bench-sum.is-long dt {
+  font-size: 28px;
+}
+.pp-bench-sum dd {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+.pp-bench-sum dd small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-bench-sum .is-plan dt {
+  color: var(--amber-text);
+}
+.pp-bench-sum .is-floor dt {
+  color: var(--good);
+}
+.pp-gap th,
+.pp-gap td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+.pp-gap thead th {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.pp-gap {
+  position: relative;
+  z-index: 0;
+}
+.pp-gap tbody th {
+  width: 268px;
+  padding-left: 0;
+  font-weight: 500;
+  text-align: left;
+}
+.pp-gap tbody th small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 400;
+}
+.pp-gap tbody tr:nth-last-child(2):has(+ .is-plan) > * {
+  border-bottom: 0;
+}
+.pp-gap tbody th,
+.pp-gap thead th:first-child {
+  padding-left: 16px;
+}
+/* One box behind the whole row: borders on each cell show their joins on paper. */
+.pp-gap .is-plan {
+  position: relative;
+}
+.pp-gap .is-plan > * {
+  padding-block: 14px;
+  border: 0;
+}
+.pp-gap .is-plan > :first-child {
+  font-weight: 600;
+}
+.pp-gap .is-plan > :first-child::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1.5px solid var(--pick);
+  border-radius: 13px;
+  background: var(--card-2);
+}
+.pp .pv-sig {
+  width: 16px;
+  height: 16px;
+}
+.pp .is-plan .pv-sig {
+  width: 21px;
+  height: 21px;
+}
+/* A PDF stores an inset shadow as a picture, so outlines here are borders. */
+.pp .pv-sig.is-unseen {
+  border: 1.5px solid #33394a;
+  box-shadow: none;
+}
+.pp-key {
+  display: flex;
+  gap: 22px;
+  padding-top: 14px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pp .pp-key .pv-sig {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- ads that ran ---------- */
+.pp-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 38px;
+  padding: 8px 0 0 10px;
+}
+.pp-work.is-wall {
+  grid-template-columns: 1fr;
+}
+.pp-work .pv-print {
+  width: 53%;
+}
+.pp-work .pv-print + .pv-print {
+  width: 47%;
+  margin: 26px 0 0 0;
+}
+.pp-work .pv-print img {
+  box-shadow: none;
+}
+.pp-work .pv-print figcaption {
+  margin-top: 16px;
+}
+.pp-work .pv-brought p {
+  font-size: var(--t-lg);
+}
+.pp-work .pv-brought .pv-brought-won {
+  gap: 13px;
+}
+.pp-work .pv-brought .pv-brought-also {
+  margin-top: 9px;
+  font-size: var(--t-xs);
+}
+.pp-work .pv-brought-won > :first-child {
+  font-size: 82px;
+}
+.pp-work .pv-lights {
+  gap: 3px;
+  margin: 20px 0 16px;
+}
+/* With a page to themselves the prints take its width, and the count becomes one band under them. */
+[data-alone] .pp-work {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 38px;
+}
+[data-alone] .pp-work .pv-print {
+  width: 52%;
+}
+[data-alone] .pp-work .pv-print + .pv-print {
+  width: 45%;
+}
+[data-alone] .pp-work .pv-brought .pv-lights {
+  --cols: var(--band) !important;
+  gap: 4px;
+  margin: 18px 0 14px;
+}
+[data-alone] .pp-work .pv-brought-won > :first-child {
+  font-size: 92px;
+}
+[data-alone] .pp-work .pv-brought-won > :last-child {
+  max-width: none;
+  font-size: var(--t-h3);
+}
+
+/* ---------- results ---------- */
+.pp-proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+}
+.pp-proof-lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 34px;
+  padding: 26px 28px 28px;
+}
+.pp-proof-lead.is-words {
+  grid-template-columns: 1fr;
+}
+.pp-proof-lead > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.pp-proof-lead > div:first-child > p:not(.pp-proof-big) {
+  margin-top: auto;
+  font-size: var(--t-md);
+  font-weight: 500;
+}
+.pp-proof-big {
+  display: grid;
+  gap: 15px;
+  margin: 26px 0 18px;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.pp-proof-big b {
+  font-size: min(var(--t-mega), calc(312px / var(--em)));
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+/* With no chart beside it the number takes the card, and the tail of its dollar sign needs the extra gap. */
+.is-words .pp-proof-big {
+  gap: 26px;
+}
+.is-words .pp-proof-big b {
+  font-size: min(204px, calc(540px / var(--em)));
+}
+.pp .pv-bars,
+.pp .pv-split,
+.pp .pv-stacks,
+.pp .pv-proof-field {
+  align-self: end;
+  margin: 0;
+}
+.pp .pv-stacks {
+  --tile: 14.5px;
+  --space: 3px;
+  --foot: 42px;
+}
+.pp .is-promise .pv-stack i {
+  border: 1.5px solid #9b6815;
+  box-shadow: none;
+}
+.pp .pv-bars {
+  align-self: stretch;
+  height: auto;
+  min-height: 236px;
+}
+.pp .pv-split-lights i {
+  width: 19px;
+  height: 19px;
+}
+.pp .pv-split-lights {
+  gap: 5px;
+}
+.pp-proof-side {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  border-radius: var(--r);
+  background: var(--card);
+}
+.pp-proof-side > .pp-proof-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 15px 0 12px;
+  color: var(--ink);
+  font-size: var(--t-md);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.pp-proof-side b {
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.pp-proof-side > p {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-proof-side .pv-strip {
+  margin-bottom: 11px;
+}
+.pp-proof-side.is-one {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 34px;
+  padding: 24px 28px;
+}
+.is-one > div > p:not(.pp-proof-count, .pv-second-from) {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp .pv-second-from b {
+  white-space: normal;
+  color: var(--amber-text);
+  font-family: inherit;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: inherit;
+  letter-spacing: 0;
+}
+.is-one .pp-proof-count {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0 16px;
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.is-one .pp-proof-count b {
+  font-size: 76px;
+  line-height: 0.86;
+}
+.is-one .pv-strip {
+  margin: 0;
+}
+.is-one .pv-strip.is-field > span {
+  gap: 3px;
+}
+.pp-proof-side .pv-rise {
+  --name: 98px;
+  --bar: 13px;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.pp-proof-side .pv-rise b {
+  font-family: var(--font-inter);
+  font-size: var(--t-sm);
+  letter-spacing: 0;
+}
+.pp-proof-side .pv-strip p {
+  gap: 2px 14px;
+  margin-top: 8px;
+}
+.pp-proof-side .pv-replies {
+  gap: 6px;
+  margin-top: 10px;
+}
+.pp-proof .pv-replies li {
+  text-wrap: wrap;
+  padding: 6px 12px;
+  background: #1d2332;
+  font-size: var(--t-xs);
+}
+.pp-proof-lead .pv-replies {
+  gap: 6px;
+  margin-top: 10px;
+}
+.pp-proof-lead .pv-replies li {
+  background: #e0951f;
+}
+
+/* ---------- clients ---------- */
+.pp .pv-told {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.pp .pv-told-one {
+  padding: 0 18px 15px;
+}
+.pp .pv-told-face {
+  width: 152px;
+}
+.pp .pv-told-big,
+.pp .is-faceless .pv-told-big {
+  min-height: 206px;
+  padding-top: 122px;
+}
+.pp .is-faceless .pv-told-big {
+  padding-top: 104px;
+}
+.pp .pv-told-big > :first-child {
+  font-size: 44px;
+}
+.pp .is-faceless .pv-told-big > :first-child {
+  font-size: min(62px, calc(196px / var(--em)));
+}
+.pp .pv-told-big > :last-child {
+  margin-top: 7px;
+  font-size: var(--t-xs);
+}
+.pp .pv-told-one:not(.is-faceless).is-plain blockquote {
+  padding-top: 172px;
+}
+.pp .pv-told blockquote {
+  max-width: none;
+  margin: 14px 0 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pp .pv-told figcaption {
+  gap: 8px;
+  padding-top: 12px;
+  font-size: var(--t-2xs);
+}
+.pp .pv-told figcaption b {
+  font-size: var(--t-sm);
+}
+.pp .pv-hear {
+  height: 28px;
+  padding: 0 10px 0 5px;
+  gap: 6px;
+  border-radius: 14px;
+  font-size: var(--t-2xs);
+}
+.pp .pv-hear svg {
+  width: 18px;
+  height: 18px;
+}
+.pp .pv-told.is-2 blockquote {
+  font-size: var(--t-lg);
+}
+.pp .pv-told.is-1 .pv-told-one {
+  min-height: 330px;
+  padding: 0 300px 22px 26px;
+}
+.pp .pv-told.is-1 .pv-told-face {
+  width: 312px;
+}
+.pp .pv-told.is-1 .is-faceless {
+  padding-right: 26px;
+}
+.pp .pv-told.is-1 .pv-told-big {
+  min-height: 0;
+  padding-top: 34px;
+}
+.pp .pv-told.is-1 blockquote {
+  font-size: 21px;
+  line-height: 1.34;
+}
+/* With a page to themselves they stand one above the other, and each face gets its room. */
+[data-alone] .pv-told:is(.is-2, .is-3) {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  gap: 14px;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .pv-told-one {
+  min-height: 246px;
+  padding: 24px 208px 18px 26px;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .is-faceless {
+  padding-right: 26px;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .pv-told-face {
+  width: 252px;
+  height: 100%;
+  aspect-ratio: auto;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .pv-told-face img {
+  object-position: 50% 18%;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .pv-told-big {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  min-height: 0;
+  padding: 0;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .pv-told-big > :first-child {
+  font-size: 58px;
+}
+[data-alone] .pv-told:is(.is-2, .is-3) .pv-told-big > :last-child {
+  margin: 0;
+  font-size: var(--t-sm);
+}
+[data-alone] .pv-told:is(.is-2, .is-3) blockquote {
+  margin: 14px 0 16px;
+  padding: 0;
+  font-size: 16.5px;
+}
+[data-alone] .pv-told.is-2 .pv-told-one {
+  min-height: 330px;
+}
+[data-alone] .pv-told.is-2 .pv-told-face {
+  width: 312px;
+}
+[data-alone] .pv-told.is-2 blockquote {
+  font-size: 20px;
+}
+.pp-told-call {
+  margin-top: 18px;
+  color: var(--ink-2);
+  font-size: var(--t-md);
+}
+.pp-told-call b {
+  color: var(--ink);
+}
+.pp-told-call a {
+  color: var(--amber-text);
+}
+
+/* ---------- how it works ---------- */
+.pp-steps {
+  display: grid;
+}
+.pp-steps li {
+  position: relative;
+}
+.pp-steps > li {
+  display: grid;
+  grid-template-columns: 278px minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  padding: 10px 0;
+}
+.pp-steps > li + li {
+  border-top: 1px solid var(--line);
+}
+.pp-step-copy h3 {
+  margin-bottom: 4px;
+}
+.pp-step-copy p {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-step-copy p b {
+  color: var(--amber-text);
+  font-weight: 500;
+}
+.pp-scene {
+  border-radius: var(--r);
+  background: var(--card);
+  font-size: var(--t-xs);
+}
+.pp-find {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px 9px 12px;
+}
+.pp-find > svg {
+  width: 100%;
+  height: 100px;
+}
+.pp-find dl {
+  display: grid;
+  gap: 8px;
+}
+.pp-find dl > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+}
+.pp-find .pp-ok {
+  display: flex;
+  gap: 6px;
+}
+.pp-ok .pv-tick {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+/* the ad and the application, for plans led by ads */
+.pp-ad {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  overflow: hidden;
+}
+.pp-ad .pv-adpic {
+  min-height: 122px;
+  padding: 14px;
+}
+.pp-ad .pv-adpic > svg {
+  top: auto;
+  right: -24%;
+  bottom: -8%;
+  height: 88%;
+}
+.pp-ad .pv-adpic b {
+  max-width: 66%;
+  font-family: var(--font-display);
+  font-size: var(--t-md);
+  line-height: 1.12;
+}
+.pp-ad > div:last-child {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+}
+.pp-ad-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+.pp-ad-go span {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.13);
+  font-weight: 600;
+}
+.pp .pv-adpic.is-words b {
+  font-size: var(--t-lg);
+}
+.pp-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 18px;
+  padding: 13px 18px;
+}
+.pp-form dt {
+  color: var(--ink-3);
+}
+.pp-form dd {
+  font-size: var(--t-sm);
+  font-weight: 500;
+}
+.pp-mail {
+  display: grid;
+  gap: 7px;
+  padding: 13px 18px 15px;
+}
+.pp-mail-top {
+  display: grid;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.pp-mail-top span {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-chat {
+  display: grid;
+  gap: 6px;
+  background: none;
+}
+.pp-chat li {
+  width: fit-content;
+  max-width: 90%;
+  padding: 7px 13px;
+  border-radius: 14px;
+  background: #1d2332;
+  border-bottom-left-radius: 4px;
+}
+.pp-chat .us {
+  justify-self: end;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--lit) var(--amber);
+  color: var(--on-amber);
+  font-weight: 500;
+}
+.pp-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding: 14px 18px;
+}
+.pp-rules li {
+  display: flex;
+  gap: 9px;
+}
+.pp-rules .pv-tick {
+  margin-top: 1px;
+}
+.pp-rules .is-out {
+  color: var(--ink-3);
+}
+.pp-rules:not(:has([hidden])) .is-out:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.pp-booked {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 10px 14px 10px 10px;
+}
+.pp-event {
+  display: grid;
+  gap: 1px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--lit) var(--amber);
+  color: var(--on-amber);
+  font-weight: 500;
+}
+.pp-event b {
+  font-size: var(--t-md);
+  line-height: 1.25;
+}
+/* who signed, one tile a call */
+.pp-learn {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px 9px 12px;
+}
+.pp-learn > svg {
+  width: 100%;
+  height: 100px;
+}
+.pp-learn ul {
+  display: grid;
+  gap: 7px;
+}
+.pp-learn li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.pp-learn li b {
+  font-weight: 600;
+}
+.pp-learn li > span:nth-child(2) {
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+}
+.pp-learn .pv-lights {
+  width: 100%;
+  gap: 3px;
+}
+.pp-learn .pv-lights i {
+  height: 7px;
+  aspect-ratio: auto;
+  border-radius: 2px;
+}
+.pp-learn .pv-lights i:not(.on) {
+  background: #2b3347;
+}
+.pp-learn p {
+  margin-top: 9px;
+  color: var(--amber-text);
+  font-weight: 600;
+}
+.pp-booked ul {
+  display: grid;
+  gap: 7px;
+}
+.pp-booked li {
+  display: flex;
+  gap: 9px;
+}
+
+/* the path from stranger to call, for plans with their own steps */
+.pp-funnel {
+  display: grid;
+  gap: 10px;
+}
+.pp-funnel li {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 15px 20px;
+  border-radius: 13px;
+  background: var(--card);
+}
+.pp-funnel li.is-hot {
+  border: 1.5px solid var(--pick);
+  background: var(--card-2);
+}
+.pp-funnel li p {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+/* the same path with a count at every step */
+.pp-counted {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 26px;
+}
+.pp-counted-field {
+  display: grid;
+  align-content: end;
+  height: 108px;
+  padding-bottom: 14px;
+}
+.pp-counted p {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-counted .pp-counted-field + p {
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  color: var(--ink-3);
+}
+.pp-counted b {
+  display: block;
+  margin: 3px 0 8px;
+  font-family: var(--font-display);
+  font-size: 33px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pp-counted .is-hot b,
+.pp-counted .is-fix {
+  color: var(--amber-text);
+}
+.pp-counted h3 {
+  margin-bottom: 3px;
+}
+.pp-counted .is-fix {
+  margin-top: 5px;
+}
+.pp-road-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 10px;
+  padding: 16px 20px;
+  border-radius: 13px;
+  background: var(--lit) var(--amber);
+  color: var(--on-amber);
+  font-weight: 500;
+}
+.pp-road-end .pv-lights {
+  flex: none;
+  width: min(300px, calc(var(--cols) * 22px));
+  gap: 4px;
+}
+.pp-road-end .pv-lights i.on {
+  background: #1f1300;
+}
+.pp-road-end b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+}
+
+/* ---------- the money ---------- */
+.pp-sums {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 34px;
+}
+.pp-sums-field .pv-lights i {
+  background: #1c212d;
+}
+.pp-sums-field .pv-lights i.on {
+  background: var(--lit) var(--amber);
+}
+.pp-sums-field .pv-lights i.mid {
+  background: #7d5716;
+}
+.pp-sums-field .pv-lights i.came {
+  background: #6b7690;
+}
+.pp-sums-field p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-sums-field p b {
+  color: var(--ink);
+}
+.pp-sums table {
+  table-layout: fixed;
+}
+.pp-sums thead th:first-child {
+  width: 35%;
+}
+.pp-sums th,
+.pp-sums td {
+  padding: 10px 11px 10px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.pp-sums th:first-child {
+  padding-left: 0;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 400;
+  text-align: left;
+}
+.pp-sums thead th {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+  font-weight: 500;
+}
+.pp-sums td {
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 500;
+}
+.pp-sums .is-base {
+  border-right: 1.5px solid var(--pick);
+  border-left: 1.5px solid var(--pick);
+  background: var(--card-2);
+  color: var(--amber-text);
+}
+.pp-sums td.is-base {
+  font-size: 21px;
+  font-weight: 600;
+}
+.pp-sums thead .is-base {
+  border-top: 1.5px solid var(--pick);
+  border-radius: 10px 10px 0 0;
+}
+.pp-sums .is-last > * {
+  border-bottom: 0;
+}
+.pp-sums .is-last .is-base {
+  border-bottom: 1.5px solid var(--pick);
+  border-radius: 0 0 10px 10px;
+}
+[data-alone] .pp-sums {
+  grid-template-columns: 158px minmax(0, 1fr);
+  column-gap: 28px;
+}
+[data-alone] .pp-sums thead th:first-child {
+  width: 29%;
+}
+/* what covers the first fee, and what covers the monthly one */
+.pp-even {
+  display: grid;
+  align-self: center;
+  grid-template-columns: repeat(2, auto);
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-even b {
+  color: var(--ink);
+}
+/* the fee beside what it brings in, on one scale */
+[data-alone] .pp-scale {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 12px;
+  margin-top: 22px;
+}
+.pp-scale p {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  align-items: center;
+  column-gap: 16px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-scale span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pp-scale i {
+  width: calc(var(--share) * (100% - 96px));
+  min-width: 4px;
+  height: 34px;
+  border-radius: 8px;
+  background: #2a3044;
+}
+.pp-scale b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+}
+.pp-scale .is-made i {
+  background: var(--lit) var(--amber);
+}
+.pp-scale .is-made b {
+  color: var(--amber-text);
+}
+/* What it costs and how to start stand over what it buys, line by line. */
+.pp .pv-deal {
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 18px 26px;
+  padding: 24px 26px;
+}
+.pp .pv-deal-fee {
+  margin-top: 8px;
+}
+.pp .pv-deal-fee b {
+  font-size: 58px;
+}
+.pp .pv-deal-fee.is-words b {
+  font-size: var(--t-h3);
+}
+.pp .pv-deal-fee ~ p {
+  margin-top: 8px;
+}
+.pp .pv-deal-act {
+  gap: 14px;
+}
+.pp .pv-deal-act > div {
+  gap: 13px;
+}
+.pp .pv-deal-terms dl > div {
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding-top: 12px;
+}
+.pp .pv-deal-terms dl > div:not(:last-child) {
+  padding-bottom: 12px;
+}
+.pp .pv-deal-terms dt {
+  font-size: var(--t-sm);
+}
+.pp .pv-deal-terms dd {
+  gap: 3px;
+}
+.pp .pv-deal-keys {
+  margin-bottom: 4px;
+}
+.pp .pv-deal-keys .pv-keys i {
+  flex-basis: 32px;
+}
+.pp .pv-other {
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 12px 26px;
+  padding: 18px 26px;
+}
+.pp .is-pair .pv-other {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pp .pv-other .pp-btn {
+  min-height: 36px;
+  font-size: var(--t-sm);
+}
+
+/* After the launch. The two lines stand over the road, so that three options still get a column each. */
+.pp-ex:has(> .pv-ways) {
+  grid-template-rows: 1fr;
+}
+.pp .pv-ways {
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 22px;
+  margin-top: 28px;
+}
+.pp .pv-ways > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 236px minmax(0, 1fr);
+  align-items: baseline;
+}
+.pp .pv-ways p {
+  margin: 0;
+  font-size: var(--t-xs);
+}
+.pp .pv-ways svg {
+  display: block;
+  width: 170px;
+  overflow: visible;
+}
+.pp .pv-ways table {
+  margin-left: -12px;
+  table-layout: fixed;
+  font-size: var(--t-xs);
+}
+.pp .pv-ways thead td,
+.pp .pv-ways.is-0 tbody th {
+  width: 42%;
+}
+.pp .pv-ways.is-3 thead td {
+  width: 35%;
+}
+/* What light upkeep is goes under its name. */
+.pp .pv-ways tbody th {
+  line-height: 1.15;
+}
+.pp .pv-ways tbody th small {
+  display: block;
+  margin-left: 0;
+  font-size: var(--t-2xs);
+}
+.pp .pv-ways thead tr {
+  height: 26px;
+}
+.pp .pv-ways tbody tr {
+  height: 36px;
+  border: 0;
+}
+.pp .pv-ways :is(th, td) {
+  padding: 0 12px 0 0;
+  vertical-align: middle;
+}
+
+/* ---------- the guarantee ---------- */
+.pp-guard {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 22px 44px;
+  padding: 26px 30px;
+  border-radius: var(--r);
+  background: #071712;
+}
+.pp-guard .pv-lights {
+  gap: 6px;
+}
+.pp-guard .pv-lights i:not(.on) {
+  background: #14342a;
+}
+.pp-guard .pv-lights + p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-guard-out {
+  display: grid;
+  gap: 9px;
+}
+.pp-guard-out > p {
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.pp-guard-out > .pp-guard-big {
+  color: var(--ink);
+  font-size: var(--t-lg);
+}
+.pp-guard-rules {
+  grid-column: 1 / -1;
+  padding-top: 18px;
+  border-top: 1px solid #1c3a30;
+}
+.pp-guard-rules ul {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 8px 34px;
+  margin: 11px 0 13px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-guard-rules h3 small {
+  margin-left: 9px;
+  color: var(--good);
+  font-family: var(--font-inter);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.pp-guard-rules li {
+  display: flex;
+  gap: 10px;
+}
+.pp-guard-rules .pv-tick {
+  margin-top: 2px;
+}
+.pp-guard-big b {
+  display: block;
+  color: var(--good);
+  font-family: var(--font-display);
+  font-size: 62px;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+.pp-guard .pp-terms {
+  color: var(--ink-2);
+}
+.pp-guard p.pp-guard-or {
+  text-wrap: pretty;
+  padding-top: 11px;
+  border-top: 1px solid #1c3a30;
+  color: var(--ink);
+}
+.pp-guard > :is(.pp-guard-or, .pp-terms) {
+  grid-column: 1 / -1;
+}
+.pp-guard > p.pp-guard-or {
+  padding-top: 20px;
+  font-size: var(--t-lg);
+  line-height: 1.45;
+}
+.pp-guard.is-written {
+  grid-template-columns: 1fr;
+}
+.pp-guard-written {
+  max-width: 600px;
+  text-wrap: balance;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- people ---------- */
+.pp-people {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pp-people article {
+  padding: 0 18px 18px;
+  border-radius: var(--r);
+  background: var(--card);
+}
+.pp-people .pp-lead {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  align-items: end;
+  gap: 18px;
+  padding: 0 20px 0 0;
+  overflow: hidden;
+}
+.pp-lead img {
+  width: 100%;
+  height: 100%;
+  min-height: 158px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.pp-lead > div {
+  padding: 18px 0;
+}
+/* With a page to themselves, the person who leads stands across the top. */
+[data-alone] .pp-people {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+[data-alone] .pp-people .pp-lead {
+  grid-column: 1 / -1;
+  grid-template-columns: 210px 1fr;
+  align-items: center;
+  gap: 30px;
+}
+[data-alone] .pp-lead img {
+  height: 236px;
+}
+[data-alone] .pp-lead p:not(.pp-role) {
+  max-width: 300px;
+}
+.pp-role {
+  color: var(--amber-text);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+.pp-people article p:not(.pp-role) {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+/* the small working drawings from the web page */
+.pp-mini {
+  --u: 0.62px;
+  --t-md: 12.5px;
+  --t-xs: 11px;
+  --t-2xs: 10px;
+  display: grid;
+  align-items: center;
+  height: 104px;
+  line-height: 1.3;
+}
+/* The tick says it was checked, which leaves the width for the name. */
+.pp-mini .pv-mini-list > :not(.is-out) small {
+  display: none;
+}
+.pp-mini .pv-mini-list > span {
+  gap: 5px;
+  padding-inline: 6px;
+}
+.pp-mini .pv-mini-chat span {
+  max-width: 100%;
+  padding-inline: 8px;
+  font-size: var(--t-2xs);
+  white-space: nowrap;
+}
+/* how often they hear from us */
+.pp-rhythm {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 0 26px;
+  margin-top: 22px;
+}
+.pp-rhythm li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.pp-rhythm p {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.pp-refs {
+  padding-top: 24px;
+}
+.pp-refs header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.pp-refs header p {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-refs ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin-top: 14px;
+}
+.pp-refs ul.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.pp-refs li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  line-height: 1.35;
+}
+.pp-refs li b {
+  display: block;
+  color: var(--ink);
+  font-size: var(--t-sm);
+}
+.pp-refs li em {
+  display: block;
+  color: var(--amber-text);
+  font-style: normal;
+}
+
+/* ---------- questions and the start ---------- */
+.pp-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+}
+.pp-faq > div {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+}
+.pp .pp-faq dt {
+  text-wrap: balance;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pp-faq dd {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 400;
+}
+.pp-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  align-items: center;
+  gap: 26px 34px;
+}
+.pp-letter {
+  display: grid;
+  gap: 10px;
+  padding: 17px 22px 19px;
+  border: 1.5px solid var(--pick);
+  border-radius: var(--r);
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.pp-letter-top {
+  display: grid;
+  margin-bottom: 3px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line-2);
+}
+.pp-letter-top span {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-letter-top b {
+  font-size: var(--t-md);
+}
+.pp-letter b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pp-letter i {
+  display: inline-block;
+  width: 108px;
+  height: 1em;
+  margin-left: 3px;
+  border-bottom: 1.5px solid var(--amber);
+  vertical-align: -2px;
+}
+.pp-go .pp-btn {
+  padding-block: 8px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
+}
+.pp-need {
+  grid-column: 1 / -1;
+}
+.pp-need ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pp-need li {
+  display: flex;
+  gap: 12px;
+  color: var(--ink-2);
+}
+.pp-q {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #2b210c;
+  color: var(--amber-text);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+.pp-go {
+  display: grid;
+  gap: 9px;
+}
+.pp-sign {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-sign b {
+  display: block;
+  color: var(--ink);
+  font-size: var(--t-lg);
+}
+
+/* ---------- long lists ---------- */
+.pp-table th {
+  padding: 0 12px 10px 0;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+.pp-table td {
+  padding: 11px 14px 11px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  vertical-align: top;
+}
+.pp-table small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 400;
+}
+.pp-table.is-rules td {
+  color: var(--ink-2);
+}
+.pp-table.is-rules td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Left alone, the longer column takes the room and the shorter one wraps to four lines. */
+.pp-table.is-rules :is(th, td):last-child {
+  width: 38%;
+}
+/* A short list alone on its page: taller rows, and the last one is closed off. */
+[data-alone] .pp-table td {
+  padding: calc(19px + var(--air, 0px)) 24px calc(19px + var(--air, 0px)) 0;
+}
+[data-alone] .pp-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- the box they sell in, and the one we build ---------- */
+.pp-build {
+  --gap: 18px;
+  --back: 38px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-auto-rows: auto;
+  padding: 18px 22px 20px;
+  border: 1.5px solid var(--pick);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.pp-build-ours {
+  color: var(--amber-text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+.pp-build ol {
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+  margin: 14px -10px 0;
+}
+.pp-build.has-loop ol {
+  margin-right: var(--back);
+}
+.pp-build li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 9px;
+  border: 1.5px solid transparent;
+  border-radius: 17px;
+}
+/* from one step to the next */
+.pp-build li:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 7.5px);
+  left: 121px;
+  width: 1.5px;
+  height: calc(var(--gap) + 18px);
+  background: #4a5268;
+}
+/* and from the last one back to the first, up the side: it leaves the line under the steps and points at the middle of the first */
+.pp-build.has-loop ol::after {
+  content: '';
+  position: absolute;
+  top: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) / 2);
+  right: calc(var(--back) * -0.5);
+  bottom: calc((var(--gap) + 10px) * -1);
+  width: 17px;
+  border: 1.5px solid #7d8699;
+  border-left: 0;
+  border-radius: 0 11px 11px 0;
+}
+.pp-build.has-loop li:first-child::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 3.5px);
+  right: -7px;
+  width: 7px;
+  height: 7px;
+  border: solid #7d8699;
+  border-width: 0 0 1.5px 1.5px;
+  rotate: 45deg;
+}
+.pp-build li.is-sold {
+  border: 1.5px dashed #7d8699;
+}
+/* Its label sits in the line that ends it, so the words beside the picture keep their width. */
+.pp-build li.is-sold > small {
+  position: absolute;
+  bottom: -10px;
+  right: 18px;
+  padding: 0 8px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  line-height: 18px;
+}
+.pp-build-art {
+  --u: 0.74px;
+  --t-md: 13.5px;
+  --t-xs: 11.5px;
+  --t-2xs: 10.5px;
+  display: grid;
+  align-self: stretch;
+  align-items: center;
+  min-height: 92px;
+  padding: 0 13px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #080a11;
+  line-height: 1.3;
+}
+.pp-build-art .pv-mini-mail {
+  box-shadow: none;
+}
+.pp-build-art .pv-mini-bars i {
+  height: calc(7.5 * var(--u));
+}
+.pp-build-art .pv-mini-cal i {
+  height: calc(17 * var(--u));
+}
+.pp-build h3 {
+  font-size: var(--t-lg);
+  line-height: 1.2;
+}
+.pp-build li p {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.42;
+}
+.pp-build-loop {
+  margin-top: var(--gap);
+  padding-right: calc(var(--back) + 8px);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 20px;
+  text-align: right;
+}
+
+/* ---------- every part, on the day it starts ---------- */
+.pp-parts {
+  --sixty: 68%;
+  --track: 288px;
+  position: relative;
+}
+.pp-parts::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: calc(var(--track) * 0.32 + 10px);
+  border-left: 1px solid #4a5268;
+  border-radius: 0 10px 10px 0;
+  background: #10141f;
+}
+.pp-parts-top {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--track) * 0.34) calc(var(--track) * 0.34) calc(var(--track) * 0.32);
+  justify-content: end;
+  padding: 6px 10px 5px 0;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+  line-height: 1.2;
+}
+.pp-parts-top span:nth-child(2) {
+  padding-right: 8px;
+  text-align: right;
+}
+.pp-parts-top b {
+  padding-left: 9px;
+  color: var(--amber-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pp-parts section {
+  position: relative;
+  padding: 9px 10px 11px 0;
+  border-top: 1px solid #262d3f;
+}
+.pp-parts h3 {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.pp-parts ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 7px;
+}
+.pp-parts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) var(--track);
+  align-items: center;
+  gap: 12px;
+  font-size: var(--t-xs);
+  line-height: 1.35;
+}
+.pp .pp-parts .pv-keys i {
+  width: 27px;
+  height: 27px;
+}
+.pp-parts li b {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+.pp-parts li b small {
+  margin-left: 8px;
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+}
+.pp-parts li p {
+  color: var(--ink-2);
+}
+.pp-parts-bar {
+  position: relative;
+  display: block;
+  height: 23px;
+}
+.pp-parts-bar::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: calc(var(--from) * var(--sixty));
+  height: 1px;
+  background: #333b50;
+}
+.pp-parts-bar em {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--from) * var(--sixty));
+  right: calc(100% - var(--sixty));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px 0 9px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.3px var(--amber);
+  color: var(--amber-hi);
+  font-size: var(--t-2xs);
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pp-parts-bar.is-kept em {
+  right: 0;
+  background: linear-gradient(90deg, #ec9a1c, #ffc65c);
+  box-shadow: none;
+  color: var(--on-amber);
+}
+.pp-parts-bar .pv-tick {
+  width: 14px;
+  height: 14px;
+  fill: var(--on-amber);
+}
+.pp-parts-bar small {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--sixty) + 9px);
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* ---------- the same launch with their own people ---------- */
+.pp-hire > ul {
+  display: grid;
+  gap: 15px;
+}
+.pp-hire li {
+  display: grid;
+  grid-template-columns: calc(var(--of) * (100% - 132px)) minmax(0, 1fr);
+  align-items: center;
+  gap: 7px 16px;
+}
+.pp-hire li > div {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: 10px;
+}
+.pp-hire h3 {
+  flex: none;
+  font-size: var(--t-md);
+  line-height: 1.25;
+}
+.pp-hire li p {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+.pp-hire li > strong {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.pp-hire li.is-ours > strong {
+  color: var(--amber-text);
+}
+.pp-hire-bar {
+  display: flex;
+  gap: 3px;
+  height: 68px;
+}
+.pp-hire-bar > span:not(.pv-keys) {
+  display: flex;
+  flex: var(--part) 1 0;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: #323b53;
+  font-size: var(--t-xs);
+  line-height: 1.3;
+}
+.pp-hire-bar > span > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #aab4c9;
+}
+.pp-hire-bar b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  letter-spacing: -0.02em;
+}
+.pp-hire .is-ours > .pp-hire-bar {
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--lit) var(--amber);
+}
+.pp .pp-hire .pv-keys {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), auto);
+  gap: 5px;
+}
+.pp .pp-hire .pv-keys i {
+  --under: #1f1300;
+  width: 25px;
+  height: 25px;
+  background: #1f1300;
+  color: #ffc451;
+}
+.pp .pp-hire .pv-keys .is-run {
+  --under: #f6a92a;
+  background: none;
+  box-shadow: inset 0 0 0 1.4px rgba(31, 19, 0, 0.62);
+  color: #1f1300;
+}
+.pp-hire dl {
+  display: grid;
+  grid-template-columns: repeat(var(--rows), minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #262d3f;
+}
+.pp .pp-hire dt {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-md);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pp-hire dd {
+  position: relative;
+  margin-top: 6px;
+  padding-left: 17px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+}
+.pp-hire dd::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 28%;
+  background: #4a5572;
+}
+.pp-hire dd.is-ours {
+  color: var(--ink);
+  font-weight: 500;
+}
+.pp-hire dd.is-ours::before {
+  background: var(--amber);
+}

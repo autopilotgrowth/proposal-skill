@@ -1,0 +1,629 @@
+{
+  "slug": "northstar-ops",
+  "design": "v3",
+  "title": "Northstar Ops \u00b7 Growth Plan",
+  "description": "Your own outbound system for signing B2B retainer clients, live in 60 days.",
+  "client": "Northstar Ops",
+  "shortName": "Northstar",
+  "callWord": "calls",
+  "preparedFor": "Dana Brooks and Sam Ortiz",
+  "hero": {
+    "h1Highlight": "Own the sales system",
+    "h1Outcome": "that brings you retainer clients.",
+    "lede": "In 60 days we build a system putting 30 qualified buyer calls on your calendar, then hand it over. Book fewer than 30 and we refund the missing share.",
+    "founderFitLine": "Built for B2B service firms that want predictable pipeline without risking their domain.",
+    "kpis": [
+      {
+        "value": "Week 1",
+        "label": "First emails go out",
+        "context": "From separate sending domains",
+        "role": "speed",
+        "tone": "amber"
+      },
+      {
+        "value": "9 parts",
+        "label": "In the Full launch",
+        "context": "You keep 8 (outreach team stays ours)",
+        "role": "outcome",
+        "tone": "plain"
+      },
+      {
+        "value": "Money back",
+        "label": "If we book under 30",
+        "context": "Missing share of your fee",
+        "role": "guarantee",
+        "tone": "signal"
+      }
+    ],
+    "wins": "Your next signed retainer",
+    "calendar": {
+      "days": 60
+    }
+  },
+  "asks": {
+    "title": "What you told us, and what we build.",
+    "rows": [
+      {
+        "ask": "Most of our clients still come from referrals, so pipeline swings every quarter.",
+        "answer": "*Two steady outbound channels* run every week, so new calls don't wait on referrals.",
+        "to": "system"
+      },
+      {
+        "ask": "We tried a lead gen shop once and they blasted templates from our domain.",
+        "answer": "*Separate warmed domains and approved wording* keep your main domain untouched.",
+        "to": "journey"
+      },
+      {
+        "ask": "We want a system we actually own if we bring it in-house later.",
+        "answer": "*You keep eight of the nine parts*, including lists, domains, scripts and reply history.",
+        "to": "stack"
+      }
+    ]
+  },
+  "system": {
+    "title": "Booked calls are one step. We build all four.",
+    "lede": "You keep eight of the nine parts (everything except our LinkedIn outreach team), so you can keep signing clients after Day 60.",
+    "sold": 2,
+    "soldBy": "Most lead generation stops here",
+    "loop": "Closed deals decide which buyer segments go onto next week's list",
+    "steps": [
+      {
+        "kind": "list",
+        "name": "Pick buyers and angles",
+        "line": "Verified B2B account list (minus current clients), with one clear pain angle per segment."
+      },
+      {
+        "kind": "calendar",
+        "name": "Reach decision makers",
+        "line": "Emails start Week 1 from separate domains; verified LinkedIn outreach joins Week 2."
+      },
+      {
+        "kind": "crm",
+        "name": "Qualify replies and book",
+        "line": "Same-day replies checked against your rules, with the full thread on every invite."
+      },
+      {
+        "kind": "report",
+        "name": "Keep what signs",
+        "line": "Weekly check on which buyer types signed, so winners fill next week's list."
+      }
+    ]
+  },
+  "proof": {
+    "lead": "apex-cloud",
+    "others": [
+      "beacon-ops",
+      "meridian-it"
+    ],
+    "lede": "Replace these fictional library records in app/library/proof.json with your own verified client outcomes."
+  },
+  "voices": {
+    "after": "team",
+    "title": "Ask them what we're like.",
+    "people": [
+      "jordan-ellis",
+      "taylor-chen",
+      "morgan-patel"
+    ],
+    "more": "Want to talk to another client?"
+  },
+  "market": {
+    "title": "Three buyer segments, and the problem we'd test with each.",
+    "lede": "Each segment gets its own short message, so whichever books and closes best gets more volume.",
+    "lanes": [
+      {
+        "name": "Series A/B SaaS firms",
+        "size": "4,200",
+        "note": "Sales grew fast and CRM reporting broke across tools"
+      },
+      {
+        "name": "Mid-market B2B agencies",
+        "size": "6,100",
+        "note": "Founders need cleaner pipeline attribution before hiring reps"
+      },
+      {
+        "name": "PE-backed service rollups",
+        "size": "1,450",
+        "note": "Newly acquired companies sit on disconnected CRMs"
+      }
+    ],
+    "note": "Example US segment counts (20 to 250 staff). Replace with your real market sizing before sending."
+  },
+  "targets": {
+    "title": "Three example accounts across your segments.",
+    "lede": "Replace with six real verified accounts checked on their own websites before sending.",
+    "items": [
+      {
+        "name": "Harborline Cloud (Example)",
+        "sub": "B2B SaaS, Austin, TX",
+        "kind": "office",
+        "tag": "SaaS",
+        "facts": [
+          [
+            "Who can say yes",
+            "VP of Revenue Operations"
+          ]
+        ],
+        "why": "Hiring three account executives while migrating CRM systems."
+      },
+      {
+        "name": "Ridgeway Digital (Example)",
+        "sub": "B2B agency, Chicago, IL",
+        "kind": "tower",
+        "tag": "Agency",
+        "facts": [
+          [
+            "Who can say yes",
+            "Managing Partner"
+          ]
+        ],
+        "why": "Runs HubSpot and Salesforce for 40+ clients without dedicated ops staff."
+      },
+      {
+        "name": "Summit HoldCo (Example)",
+        "sub": "B2B rollup, Denver, CO",
+        "kind": "company",
+        "tag": "Rollup",
+        "facts": [
+          [
+            "Who can say yes",
+            "Operating Partner"
+          ]
+        ],
+        "why": "Acquired four regional firms that need one shared reporting stack."
+      }
+    ]
+  },
+  "journey": {
+    "title": "How one SaaS buyer becomes a signed retainer.",
+    "target": {
+      "name": "Series A SaaS firm, Austin",
+      "sub": "45 staff",
+      "person": "Chris, VP of Sales",
+      "kind": "office",
+      "facts": [
+        [
+          "Most emails stop here",
+          "Generic contact forms"
+        ]
+      ],
+      "ask": "Who we write to"
+    },
+    "steps": [
+      {
+        "id": "find",
+        "body": "We build a verified list of US decision makers and pull direct work emails.",
+        "you": "45-minute kickoff"
+      },
+      {
+        "id": "write",
+        "body": "Each segment gets one plain email about their bottleneck. LinkedIn joins Week 2.",
+        "you": "OK on list and wording"
+      },
+      {
+        "id": "reply",
+        "body": "We answer interested replies the same day while the problem is top of mind.",
+        "you": "OK on Week 1 to 2 replies"
+      },
+      {
+        "id": "check",
+        "body": "We verify company size, CRM stack and buying authority before booking.",
+        "you": "Nothing"
+      },
+      {
+        "id": "book",
+        "body": "Every invite lands on your calendar with the full conversation thread attached.",
+        "you": "Take booked calls"
+      },
+      {
+        "id": "learn",
+        "body": "Each week we track which buyer types close and shift next week's list there.",
+        "you": "Sign retainers"
+      }
+    ],
+    "email": {
+      "from": "Northstar",
+      "to": "Chris",
+      "subject": "crm cleanup after hiring",
+      "body": [
+        "Hey Chris, are your new reps still fighting broken handoffs between HubSpot and Salesforce?",
+        "We rebuild revenue reporting and routing in 30 days without adding full-time headcount.",
+        "Open to seeing how we cleaned this up for a similar 50-person SaaS team?"
+      ]
+    },
+    "thread": [
+      {
+        "from": "them",
+        "who": "Chris",
+        "text": "Yes, attribution is a mess right now. What does a cleanup usually run?"
+      },
+      {
+        "from": "us",
+        "text": "Typically $6,000 a month on a focused retainer, or a scoped 60-day build. Does Thursday at 11am CT work to walk through it with Dana?"
+      },
+      {
+        "from": "them",
+        "who": "Chris",
+        "text": "Thursday at 11 works."
+      }
+    ],
+    "rules": [
+      "VP Sales, CRO, RevOps lead or founder",
+      "US B2B firm with 20 to 250 staff",
+      "Active CRM or reporting bottleneck",
+      "Expects your call"
+    ],
+    "miss": "Early startup with no CRM or budget",
+    "event": {
+      "title": "Dana and Chris, Harborline Cloud",
+      "when": "Thursday, 11:00 to 11:30 CT",
+      "who": "Chris, VP of Sales, confirmed",
+      "notes": [
+        "Full email thread attached",
+        "Running HubSpot + Salesforce",
+        "Hiring 3 AEs this quarter"
+      ]
+    },
+    "crm": {
+      "name": "HubSpot",
+      "fields": [
+        [
+          "Account",
+          "Harborline Cloud"
+        ],
+        [
+          "Contact",
+          "Chris, VP of Sales"
+        ],
+        [
+          "Need",
+          "CRM attribution cleanup"
+        ],
+        [
+          "Stage",
+          "Call booked"
+        ]
+      ]
+    },
+    "report": {
+      "name": "Weekly list shifts",
+      "when": "Week 6",
+      "rows": [
+        [
+          "Series A/B SaaS",
+          11,
+          2
+        ],
+        [
+          "B2B agencies",
+          7,
+          1
+        ],
+        [
+          "Rollups",
+          4,
+          0
+        ]
+      ],
+      "next": "Next week: more Series A/B SaaS and agencies."
+    }
+  },
+  "bench": {
+    "people": 10,
+    "upTo": 15,
+    "when": "10 in the Pilot, 15 in the Full launch, from Week 2",
+    "tie": "at Northstar",
+    "lede": "Real, ID-verified profiles. You approve every profile headline and opening message."
+  },
+  "numbers": {
+    "title": "One signed retainer pays for this five times over.",
+    "lede": "Example: one client at $6,000 a month is $72,000 a year. The 55% margin and 15% close rate are starting assumptions, so adjust them to yours.",
+    "defaults": {
+      "preset": "outbound",
+      "sprintMonths": 2,
+      "dealWord": "client",
+      "defaultAcvUsd": 72000,
+      "minAcvUsd": 24000,
+      "maxAcvUsd": 240000,
+      "acvStepUsd": 12000,
+      "defaultCloseRatePct": 15,
+      "defaultGrossMarginPct": 55,
+      "ltvYears": 1
+    }
+  },
+  "stack": {
+    "groups": [
+      {
+        "parts": [
+          {
+            "name": "Buyer list",
+            "line": "Verified US accounts across your three segments, minus current clients.",
+            "from": "Day 3",
+            "keep": true,
+            "art": "list"
+          },
+          {
+            "name": "Segment copy",
+            "line": "One plain pain angle per buyer type; you keep every sequence.",
+            "from": "Week 1",
+            "keep": true,
+            "art": "notes"
+          }
+        ]
+      },
+      {
+        "parts": [
+          {
+            "name": "Email setup",
+            "line": "Separate sending domains warmed for you, never your main domain; you keep them.",
+            "from": "Week 1",
+            "keep": true,
+            "art": "mail"
+          },
+          {
+            "name": "LinkedIn team",
+            "line": "10 to 15 verified profiles messaging buyers for you.",
+            "from": "Week 2",
+            "keep": false,
+            "art": "chat"
+          },
+          {
+            "name": "One-page brief",
+            "line": "Clean buyer overview page you keep for warm replies.",
+            "from": "Week 1",
+            "keep": true,
+            "only": "Full launch",
+            "art": "page"
+          }
+        ]
+      },
+      {
+        "parts": [
+          {
+            "name": "Reply playbook",
+            "line": "Same-day qualification against your rules; you keep all scripts.",
+            "from": "Week 1",
+            "keep": true,
+            "art": "check"
+          },
+          {
+            "name": "CRM sync",
+            "line": "Every booked buyer and full thread lands inside HubSpot.",
+            "from": "Week 2",
+            "keep": true,
+            "only": "Full launch",
+            "art": "handoff"
+          }
+        ]
+      },
+      {
+        "parts": [
+          {
+            "name": "Conversion tracker",
+            "line": "Shows which segments reply, book and close; you keep it.",
+            "from": "Week 2",
+            "keep": true,
+            "art": "report"
+          },
+          {
+            "name": "Weekly refresh",
+            "line": "Fresh list of winning buyer types loaded every week.",
+            "from": "Week 2",
+            "keep": true,
+            "art": "list"
+          }
+        ]
+      }
+    ],
+    "hires": [
+      "outbound-rep"
+    ]
+  },
+  "offer": {
+    "title": "One flat fee. *No cut of your sales.*",
+    "paths": [
+      {
+        "tag": "Option 1",
+        "name": "Full launch",
+        "price": "$7,500 upfront",
+        "calls": 30,
+        "outcome": "30 qualified calls guaranteed in 60 days",
+        "recommended": true,
+        "why": "Sized for 2 to 3 new retainers a month at a 1-in-7 close rate across all three segments.",
+        "lines": [
+          "15 LinkedIn profiles plus email across all three buyer segments"
+        ],
+        "terms": [],
+        "then": {
+          "price": "$6,000 a month",
+          "from": "Day 61",
+          "decide": "Day 45",
+          "upkeep": "$750 a month"
+        }
+      },
+      {
+        "tag": "Option 2",
+        "name": "Pilot",
+        "price": "$5,000 upfront",
+        "calls": 20,
+        "outcome": "20 qualified calls guaranteed in 60 days",
+        "lines": [
+          "10 LinkedIn profiles plus email to two buyer segments you pick",
+          "Same 60-day guarantee covers your 20 calls"
+        ],
+        "without": [
+          "One-page brief",
+          "CRM sync"
+        ],
+        "terms": [],
+        "then": {
+          "price": "$4,000 a month",
+          "from": "Day 61",
+          "decide": "Day 45",
+          "upkeep": "$750 a month"
+        }
+      }
+    ],
+    "guaranteeHeadline": "Short at Day 60? You pick: the missing share of your fee back, or we keep working free.",
+    "guaranteeTerms": "Refunds arrive within 15 days, and there's no monthly fee while we work free. No-shows are replaced free.",
+    "orWorkFree": true,
+    "counts": [
+      "VP, CRO, founder or budget owner",
+      "US B2B firm with 20 to 250 staff",
+      "Active CRM or pipeline need",
+      "Knows what the call is about and shows up"
+    ]
+  },
+  "team": {
+    "members": [
+      {
+        "name": "Alex Morgan",
+        "role": "Founder, direct lead",
+        "detail": "Owns strategy, targeting angles and weekly reviews."
+      },
+      {
+        "name": "Sam Rivera",
+        "role": "Data and systems",
+        "detail": "Builds verified lists, sending infrastructure and CRM sync."
+      },
+      {
+        "name": "Casey Lin",
+        "role": "Client delivery",
+        "detail": "Manages daily outreach, replies and calendar bookings."
+      }
+    ],
+    "references": [
+      "jordan-ellis",
+      "taylor-chen",
+      "morgan-patel"
+    ],
+    "rhythm": [
+      [
+        "Every day",
+        "Replies answered and calls booked."
+      ],
+      [
+        "Every week",
+        "Short targeting readout and optional check-in."
+      ],
+      [
+        "Day 45",
+        "Review results together and pick what comes next."
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will anything touch our main domain?",
+      "a": "No. Emails run from separate domains warmed for you, so your primary domain and team inboxes stay completely untouched."
+    },
+    {
+      "q": "What if the calls don't turn into retainers?",
+      "a": "Some won't. Our example assumes about one in seven closes, and each week we shift volume toward the buyer segment closing fastest."
+    },
+    "leadgen",
+    "keep"
+  ],
+  "timeline": [
+    {
+      "when": "Week 1",
+      "title": "Kickoff and first emails",
+      "items": [
+        "You approve the list and wording, so first emails go out."
+      ]
+    },
+    {
+      "when": "Week 2",
+      "title": "LinkedIn outreach starts",
+      "items": [
+        "Profiles start reaching buyers and calls land on your calendar."
+      ]
+    },
+    {
+      "when": "Day 45",
+      "title": "Pick what comes next",
+      "items": [
+        "Run it yourself, light upkeep or have us keep running it."
+      ]
+    },
+    {
+      "when": "Day 60",
+      "title": "Guarantee check",
+      "items": [
+        "Verify all 30 calls (20 on Pilot), or pick the refund or free work."
+      ]
+    }
+  ],
+  "start": {
+    "title": "Pick an option and first emails go out in Week 1."
+  },
+  "close": {
+    "heading": "Pick an option and we begin.",
+    "body": "You'll have the agreement the same day.",
+    "signature": "Alex Morgan, Founder, Your Agency"
+  },
+  "appendix": {
+    "title": "Which calls count, and which never do.",
+    "lede": "Edit anything before signing, because your version goes into the agreement.",
+    "columns": [
+      "",
+      "Counts",
+      "Never counts"
+    ],
+    "marks": [
+      "",
+      "yes",
+      "no"
+    ],
+    "rows": [
+      {
+        "cells": [
+          {
+            "primary": "Company"
+          },
+          {
+            "primary": "US B2B firm with 20 to 250 staff"
+          },
+          {
+            "primary": "Solo freelancers or current clients"
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "primary": "Person"
+          },
+          {
+            "primary": "Founder, VP or RevOps budget owner"
+          },
+          {
+            "primary": "Junior staff who can't say yes"
+          }
+        ]
+      },
+      {
+        "cells": [
+          {
+            "primary": "Call"
+          },
+          {
+            "primary": "Knows what the call is about and shows up"
+          },
+          {
+            "primary": "No-shows (replaced free)"
+          }
+        ]
+      }
+    ],
+    "footnote": "You have three business days to flag any call that doesn't fit, and your decision stands."
+  },
+  "questions": [
+    "flat",
+    "trial",
+    "niche",
+    "miss",
+    "linkedin",
+    "inputs"
+  ]
+}

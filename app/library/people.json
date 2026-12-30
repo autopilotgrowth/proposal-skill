@@ -1,0 +1,50 @@
+{
+  "jordan-ellis": {
+    "name": "Jordan Ellis",
+    "role": "Co-founder, Apex Cloud (Example)",
+    "quote": "Replace this with a real client quote in app/library/people.json. Having the system handed over after Day 60 made the decision easy.",
+    "figure": {
+      "big": "8x",
+      "label": "MRR growth over 14 months"
+    },
+    "result": "Grew from $40K to $320K/mo",
+    "canCall": true,
+    "tags": [
+      "saas",
+      "b2b"
+    ],
+    "on": "apex-cloud"
+  },
+  "taylor-chen": {
+    "name": "Taylor Chen",
+    "role": "Managing Partner, Beacon Ops (Example)",
+    "quote": "The replies came from owners who already had the exact problem we solve, so sales calls moved twice as fast.",
+    "figure": {
+      "big": "42",
+      "label": "qualified calls in 60 days"
+    },
+    "result": "42 qualified partner calls in 60 days",
+    "canCall": true,
+    "tags": [
+      "agency",
+      "b2b"
+    ],
+    "on": "beacon-ops"
+  },
+  "morgan-patel": {
+    "name": "Morgan Patel",
+    "role": "VP Sales, Meridian IT (Example)",
+    "quote": "We kept the lists, domains, and reply playbooks when the sprint finished. Nothing was locked in a black box.",
+    "figure": {
+      "big": "$180K",
+      "label": "closed by month two"
+    },
+    "result": "$180K closed by month two",
+    "canCall": true,
+    "tags": [
+      "it",
+      "b2b"
+    ],
+    "on": "meridian-it"
+  }
+}

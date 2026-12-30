@@ -1,0 +1,71 @@
+{
+  "leadgen": {
+    "q": "How is this different from buying leads?",
+    "a": "Bought leads end with a name in your inbox. We also build what comes before and after it: who to go after, what gets them to show up and what you learn from each call. You keep what we build, even if you stop.",
+    "brief": "Bought leads end with a name in your inbox. We also build what comes before and after it, and you keep what we build."
+  },
+  "short": {
+    "q": "What happens if you fall short of the number?",
+    "a": "We guarantee a number of qualified calls. If we book half, half your fee comes back. That holds when you approve lists and wording within 2 business days and take the calls we book.",
+    "brief": "You get back the share we missed, so if we book half, half your fee comes back. That holds when you approve lists and wording within 2 business days and take the calls we book."
+  },
+  "qualified": {
+    "q": "Who decides what counts as qualified?",
+    "a": "You do. We write your rules down before launch and you see the list first. If a booked call still doesn't fit, tell us within three business days. We'll look at it together, and your decision stands.",
+    "brief": "You do. We write your rules down before launch. If a call still doesn't fit, tell us within three business days, and your decision stands."
+  },
+  "people": {
+    "q": "Are the LinkedIn people real, and is our own account safe?",
+    "a": "Yes to both. They're real people with established profiles, they put your company in their headline, and you approve every word they send. Your own account never sends anything, so it isn't at risk.",
+    "brief": "Yes to both. They have established profiles and put your company in their headline. You approve every word, and your own account never sends a thing."
+  },
+  "spam": {
+    "q": "Will this read like AI spam with our name on it?",
+    "a": "You approve the wording before launch. We draft every reply too, and you approve or edit each one. We automate only once you stop changing them.",
+    "brief": "You approve the wording before launch. We draft each reply for you to approve, and only automate once you stop changing them."
+  },
+  "handoff": {
+    "q": "How do leads get handed to our sales team?",
+    "a": "You choose. We hand over the interested prospect with the full conversation, draft the reply for your rep to approve, or send only booked calls with notes in your CRM.",
+    "brief": "You choose. We can pass over the prospect with the full conversation, draft the replies for your rep, or send only booked calls."
+  },
+  "keep": {
+    "q": "What do we keep if we stop working together?",
+    "a": "Everything we make for you: your lists, ads, emails and every reply. Your contacts, leads and prices stay private to you. We keep our own software, playbooks and LinkedIn profiles.",
+    "brief": "Your lists, the ads and emails, and every reply. Our software, our playbooks and the LinkedIn profiles we send from stay with us."
+  },
+  "who": {
+    "q": "Who actually runs our account?",
+    "a": "A small senior team. I run strategy with our GTM lead, our systems architect builds the pipelines and CRM links, and no junior account manager ever takes over.",
+    "brief": "A small senior team. I run strategy with our GTM lead, and no junior account manager ever takes over."
+  },
+  "hire": {
+    "q": "Why not hire a salesperson instead?",
+    "a": "Hire one once you have more calls than you can take. Until then you'd pay a salary while they build a list, set up inboxes and learn who buys. We bring all that, and you get money back if we miss.",
+    "brief": "A new hire needs a list, inboxes and time to learn, and gets paid whether calls come or not. We bring all of that, and you get money back if we miss the number."
+  },
+  "flat": {
+    "q": "Why one flat fee, when others only get paid per sale?",
+    "a": "So you keep all of every sale and never have to open your books. We put our fee behind the part we control, the number of qualified calls, and your prices and your close stay in your hands."
+  },
+  "trial": {
+    "q": "Why {days} days instead of a two-week test?",
+    "a": "Two weeks gets you the first replies. In {days} days you also see which buyers book, which message works and what those calls are worth, so you decide what comes next on your own numbers."
+  },
+  "linkedin": {
+    "q": "What if we'd rather skip LinkedIn?",
+    "a": "Then we leave it out. The fee and the number of calls stay the same, and that work goes into more phone calls, new ads and setting up your CRM."
+  },
+  "miss": {
+    "q": "What if you miss the number, and what happens after Day {days}?",
+    "a": "If we're short on Day {days}, you choose: the missing share of your fee back, or up to 60 more days of free work, then a refund for any share still missing. Nothing renews on its own. We book a call for around {decide} to pick whether your team runs it or we stay on."
+  },
+  "niche": {
+    "q": "Have you done this in our market, and couldn't we just use AI?",
+    "a": "We've built outbound systems across B2B software, professional services and agencies, so you start with proven targeting and messaging. AI helps with research and first drafts, while real people verify lists, protect deliverability and answer replies every day."
+  },
+  "inputs": {
+    "q": "What do you need from us for the guarantee to hold?",
+    "a": "Three things: your OK on the wording within 2 business days, the money for any ads, and your team on the calls we book. No-shows get replaced free."
+  }
+}

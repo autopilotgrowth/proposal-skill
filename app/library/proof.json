@@ -1,0 +1,115 @@
+{
+  "apex-cloud": {
+    "match": [
+      "apex cloud",
+      "apex"
+    ],
+    "client": "Apex Cloud (Example)",
+    "headline": "From $40K a month to $320K a month.",
+    "tags": [
+      "saas",
+      "b2b",
+      "cold-email"
+    ],
+    "big": "8x",
+    "unit": "monthly recurring revenue",
+    "span": "in 14 months",
+    "ran": "outbound email and LinkedIn",
+    "story": "Replace these example entries in app/library/proof.json with your own verified client results.",
+    "series": [
+      {
+        "label": "Start",
+        "value": 40,
+        "text": "$40K"
+      },
+      {
+        "label": "Month 6",
+        "value": 140,
+        "text": "$140K"
+      },
+      {
+        "label": "Month 14",
+        "value": 320,
+        "text": "$320K"
+      }
+    ],
+    "case": [
+      {
+        "label": "Before",
+        "title": "$40K a month",
+        "text": "Inbound referrals had stalled for two quarters."
+      },
+      {
+        "label": "What we ran",
+        "title": "Segmented outbound",
+        "text": "Built a verified mid-market buyer list and ran dedicated email and LinkedIn outreach."
+      },
+      {
+        "label": "What came back",
+        "title": "$320K a month",
+        "text": "Consistent qualified demos scaled recurring revenue 8x over 14 months."
+      }
+    ]
+  },
+  "beacon-ops": {
+    "match": [
+      "beacon ops",
+      "beacon"
+    ],
+    "client": "Beacon Ops (Example)",
+    "headline": "42 qualified partner calls in 60 days.",
+    "tags": [
+      "agency",
+      "b2b",
+      "linkedin"
+    ],
+    "big": "42",
+    "unit": "qualified partner calls",
+    "span": "in 60 days",
+    "ran": "LinkedIn and email",
+    "story": "Focused on RevOps and CRM consultancies with 10 to 50 staff.",
+    "facts": [
+      "42 qualified calls in 60 days",
+      "6 signed agency partners"
+    ],
+    "case": [
+      {
+        "label": "Before",
+        "title": "Founder-only outreach",
+        "text": "One founder profile booked sporadic calls between client work."
+      },
+      {
+        "label": "What we ran",
+        "title": "Multi-segment outbound",
+        "text": "Split-tested four agency pain angles across email and LinkedIn."
+      },
+      {
+        "label": "What came back",
+        "title": "6 signed partners",
+        "text": "Turned 42 booked calls into six recurring agency partnerships."
+      }
+    ]
+  },
+  "meridian-it": {
+    "match": [
+      "meridian it",
+      "meridian"
+    ],
+    "client": "Meridian IT (Example)",
+    "headline": "$180K in new contracts by month two.",
+    "tags": [
+      "it",
+      "b2b",
+      "enterprise"
+    ],
+    "big": "$180K",
+    "unit": "new contract value",
+    "span": "by month two",
+    "ran": "cold email and LinkedIn",
+    "story": "Targeted regional mid-market IT directors replacing legacy vendors.",
+    "facts": [
+      "$180K closed by month two",
+      "3.4x reply rate vs prior agency"
+    ]
+  }
+}

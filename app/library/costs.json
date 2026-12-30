@@ -1,0 +1,17 @@
+{
+  "ads-person": {
+    "who": "An ads person",
+    "yearlyUsd": 78760,
+    "basis": "Median US pay for market research analysts and marketing specialists, May 2025. Benefits are not in it.",
+    "source": "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm",
+    "checked": "2026-12-24"
+  },
+  "outbound-rep": {
+    "who": "An outbound rep",
+    "yearlyUsd": 80000,
+    "basis": "Median on-target pay for a sales development rep, 351 B2B companies, 2025. The same report gives 3.0 months to ramp.",
+    "source": "https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group",
+    "checked": "2026-12-24",
+    "ready": "About three months for a new rep, once hired"
+  }
+}
